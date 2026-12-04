@@ -312,6 +312,12 @@
 
           <!-- Generated Gallery -->
           <div id="result-gallery" class="hidden w-full flex flex-col gap-4">
+            <!-- Diagnostic Notice when AI image quota/model falls back -->
+            <div id="fallback-notice" class="hidden bg-amber-950/80 border border-racingGold/50 rounded-xl p-3 text-xs text-amber-200 leading-relaxed">
+              <div class="font-bold text-racingGold mb-1">⚠️ 目前顯示為平面幾何備援圖（AI 3D 渲染模型未啟用）</div>
+              <div id="fallback-reason" class="font-mono text-[11px] text-amber-100/90 break-words"></div>
+            </div>
+
             <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
               <!-- Bike Card -->
               <div id="bike-card" class="md:col-span-7 bg-carbon border border-white/10 rounded-xl overflow-hidden flex flex-col">
@@ -491,7 +497,7 @@
     };
 
     try {
-      const saved = JSON.parse(localStorage.getItem("motogp_livery_history_v2") || "[]");
+      const saved = JSON.parse(localStorage.getItem("motogp_livery_history_v3") || "[]");
       if (Array.isArray(saved)) state.history = saved.slice(0, 6);
     } catch (_) {}
 
@@ -752,7 +758,7 @@
             body: JSON.stringify({ modelPath, payload })
           });
         } catch (networkErr) {
-          throw new Error(`網路或跨域連線失敗 (${networkErr.message || "Failed to fetch"})，請確認 Cloudflare Worker 已部署且網路暢通。`);
+          throw new Error(`網路或跨域連線失敗 (${networkErr.message || "Failed to fetch"})`);
         }
 
         const rawText = await response.text();
@@ -766,8 +772,8 @@
         }
 
         if (!response.ok) {
-          const detail = parsed?.error?.message || parsed?.error || rawText.slice(0, 180);
-          throw new Error(`HTTP ${response.status}: ${detail}`);
+          const detail = parsed?.error?.message || parsed?.error || rawText.slice(0, 220);
+          throw new Error(`[${modelPath}] HTTP ${response.status}: ${detail}`);
         }
 
         return parsed;
@@ -775,7 +781,7 @@
     }
 
     // =========================================================================
-    // 6. 高解析度技術藍圖備援渲染引擎（當免費金鑰生圖額度受限時自動無縫接手）
+    // 6. 平面技術藍圖備援渲染引擎（僅在所有 AI 3D 繪圖模型都遭拒絕時啟動）
     // =========================================================================
     function generateStudioFallbackRender(type, spec, styleObj, riderNum, customTags) {
       const isBike = type === "bike";
@@ -789,7 +795,6 @@
         : styleObj.defaultColors;
       const [cBase, cPrimary, cAccent, cHighlight] = palette;
 
-      // Studio dark gradient backdrop
       const bg = ctx.createRadialGradient(canvas.width * 0.5, canvas.height * 0.48, 60, canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.65);
       bg.addColorStop(0, "#1C2133");
       bg.addColorStop(0.65, "#0D1018");
@@ -797,7 +802,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Telemetry blueprint grid
       ctx.strokeStyle = "rgba(255,255,255,0.045)";
       ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width; x += 48) {
@@ -807,7 +811,6 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
       }
 
-      // Dynamic aero speed slashes
       ctx.save();
       ctx.globalAlpha = 0.22;
       ctx.fillStyle = cPrimary;
@@ -818,219 +821,79 @@
       ctx.lineTo(canvas.width * 0.25, canvas.height * 0.78);
       ctx.closePath();
       ctx.fill();
-
-      ctx.fillStyle = cHighlight;
-      ctx.beginPath();
-      ctx.moveTo(canvas.width * 0.30, canvas.height * 0.82);
-      ctx.lineTo(canvas.width * 0.82, canvas.height * 0.26);
-      ctx.lineTo(canvas.width * 0.87, canvas.height * 0.26);
-      ctx.lineTo(canvas.width * 0.35, canvas.height * 0.82);
-      ctx.closePath();
-      ctx.fill();
       ctx.restore();
 
       if (isBike) {
-        // Stylized MotoGP Prototype Silhouette + Livery Panels
         ctx.save();
         ctx.translate(canvas.width * 0.5, canvas.height * 0.54);
-
-        // Ground shadow
-        const sh = ctx.createRadialGradient(0, 195, 20, 0, 195, 520);
-        sh.addColorStop(0, "rgba(0,0,0,0.85)");
-        sh.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = sh;
-        ctx.fillRect(-550, 150, 1100, 90);
-
-        // Rear & Front Wheels
         const drawWheel = (wx, wy, r) => {
           ctx.beginPath(); ctx.arc(wx, wy, r, 0, Math.PI * 2);
           ctx.fillStyle = "#111319"; ctx.fill();
           ctx.lineWidth = 18; ctx.strokeStyle = "#1E222D"; ctx.stroke();
           ctx.beginPath(); ctx.arc(wx, wy, r * 0.68, 0, Math.PI * 2);
           ctx.lineWidth = 6; ctx.strokeStyle = cPrimary; ctx.stroke();
-          ctx.beginPath(); ctx.arc(wx, wy, r * 0.56, 0, Math.PI * 2);
-          ctx.lineWidth = 3; ctx.strokeStyle = cHighlight; ctx.stroke();
         };
         drawWheel(-360, 80, 128);
         drawWheel(370, 80, 124);
 
-        // Swingarm & Front Fork
-        ctx.strokeStyle = "#2E3446";
-        ctx.lineWidth = 22;
-        ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(-360, 80); ctx.lineTo(-90, 40); ctx.stroke();
-        ctx.strokeStyle = cHighlight;
-        ctx.lineWidth = 14;
-        ctx.beginPath(); ctx.moveTo(230, -145); ctx.lineTo(370, 80); ctx.stroke();
-
-        // Main Aero Fairing Body
         ctx.beginPath();
-        ctx.moveTo(-430, -95);
-        ctx.lineTo(-220, -45);
-        ctx.lineTo(-70, -115);
-        ctx.lineTo(135, -135);
-        ctx.lineTo(295, -60);
-        ctx.lineTo(255, 75);
-        ctx.lineTo(-140, 85);
-        ctx.lineTo(-240, -10);
-        ctx.closePath();
-        ctx.fillStyle = cBase;
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = cAccent;
-        ctx.stroke();
+        ctx.moveTo(-430, -95); ctx.lineTo(-220, -45); ctx.lineTo(-70, -115);
+        ctx.lineTo(135, -135); ctx.lineTo(295, -60); ctx.lineTo(255, 75);
+        ctx.lineTo(-140, 85); ctx.lineTo(-240, -10); ctx.closePath();
+        ctx.fillStyle = cBase; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = cAccent; ctx.stroke();
 
-        // Primary Fairing Livery Graphic
         ctx.beginPath();
-        ctx.moveTo(-190, -35);
-        ctx.lineTo(120, -125);
-        ctx.lineTo(275, -52);
-        ctx.lineTo(180, 62);
-        ctx.lineTo(-125, 72);
-        ctx.closePath();
-        ctx.fillStyle = cPrimary;
-        ctx.fill();
+        ctx.moveTo(-190, -35); ctx.lineTo(120, -125); ctx.lineTo(275, -52);
+        ctx.lineTo(180, 62); ctx.lineTo(-125, 72); ctx.closePath();
+        ctx.fillStyle = cPrimary; ctx.fill();
 
-        // Aero Winglet
-        ctx.fillStyle = cHighlight;
-        ctx.beginPath();
-        ctx.moveTo(195, -55);
-        ctx.lineTo(315, -35);
-        ctx.lineTo(285, -12);
-        ctx.lineTo(185, -32);
-        ctx.closePath();
-        ctx.fill();
-
-        // Windscreen
-        ctx.fillStyle = "rgba(6, 182, 212, 0.35)";
-        ctx.beginPath();
-        ctx.moveTo(125, -135);
-        ctx.lineTo(210, -185);
-        ctx.lineTo(265, -100);
-        ctx.closePath();
-        ctx.fill();
-
-        // Rider Number Plate
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "italic 900 108px 'Chakra Petch', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(`#${riderNum}`, 45, 22);
-
         ctx.restore();
       } else {
-        // Stylized Racing Helmet Livery Render
         ctx.save();
         ctx.translate(canvas.width * 0.5, canvas.height * 0.52);
-
-        // Helmet Shell
         ctx.beginPath();
         ctx.arc(-20, -20, 310, Math.PI * 0.85, Math.PI * 2.18);
         ctx.lineTo(295, 195);
         ctx.quadraticCurveTo(80, 265, -245, 210);
         ctx.closePath();
-        ctx.fillStyle = cBase;
-        ctx.fill();
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = cAccent;
-        ctx.stroke();
+        ctx.fillStyle = cBase; ctx.fill();
+        ctx.lineWidth = 6; ctx.strokeStyle = cAccent; ctx.stroke();
 
-        // Dynamic Racing Stripes on Shell
         ctx.beginPath();
-        ctx.moveTo(-290, -60);
-        ctx.quadraticCurveTo(-40, -260, 230, -140);
-        ctx.lineTo(190, -40);
-        ctx.quadraticCurveTo(-40, -145, -275, 25);
+        ctx.moveTo(15, -85); ctx.lineTo(285, -45); ctx.lineTo(288, 72);
+        ctx.lineTo(25, 65); ctx.quadraticCurveTo(-15, -10, 15, -85);
         ctx.closePath();
-        ctx.fillStyle = cPrimary;
-        ctx.fill();
+        ctx.fillStyle = "#06B6D4"; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "#FFFFFF"; ctx.stroke();
 
-        // Visor
-        const visorGrad = ctx.createLinearGradient(-40, -90, 295, 70);
-        visorGrad.addColorStop(0, "#090D16");
-        visorGrad.addColorStop(0.5, cHighlight);
-        visorGrad.addColorStop(1, "#06B6D4");
-        ctx.beginPath();
-        ctx.moveTo(15, -85);
-        ctx.lineTo(285, -45);
-        ctx.lineTo(288, 72);
-        ctx.lineTo(25, 65);
-        ctx.quadraticCurveTo(-15, -10, 15, -85);
-        ctx.closePath();
-        ctx.fillStyle = visorGrad;
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.stroke();
-
-        // Aero Rear Spoiler
-        ctx.fillStyle = cHighlight;
-        ctx.beginPath();
-        ctx.moveTo(-285, -120);
-        ctx.lineTo(-370, -145);
-        ctx.lineTo(-330, -35);
-        ctx.lineTo(-270, -45);
-        ctx.closePath();
-        ctx.fill();
-
-        // Helmet Number Badge
         ctx.fillStyle = "#FFFFFF";
         ctx.font = "italic 900 92px 'Chakra Petch', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(`#${riderNum}`, -110, 145);
-
         ctx.restore();
       }
 
-      // Studio Header & Telemetry Watermark
       ctx.fillStyle = "#F8FAFC";
       ctx.font = "700 28px 'Chakra Petch', sans-serif";
       ctx.textAlign = "left";
       ctx.fillText(`AERO-LAB // ${spec.codeName || "GP26-CUSTOM"}`, 48, 58);
 
-      ctx.fillStyle = cHighlight;
-      ctx.font = "600 20px 'Noto Sans TC', sans-serif";
-      ctx.fillText(`${spec.title || styleObj.name}  |  #${riderNum}`, 48, 92);
-
-      if (customTags.length > 0) {
-        ctx.fillStyle = "rgba(248,250,252,0.7)";
-        ctx.font = "500 18px 'Noto Sans TC', sans-serif";
-        ctx.fillText(`CUSTOM ELEMENTS: ${customTags.map(t => "#" + t).join("  ")}`, 48, canvas.height - 42);
-      }
-
-      // Color Swatch Strip Bottom Right
-      palette.slice(0, 4).forEach((hex, i) => {
-        const bx = canvas.width - 240 + i * 48;
-        const by = canvas.height - 64;
-        ctx.fillStyle = hex;
-        ctx.fillRect(bx, by, 38, 24);
-        ctx.strokeStyle = "rgba(255,255,255,0.4)";
-        ctx.strokeRect(bx, by, 38, 24);
-      });
-
       return canvas.toDataURL("image/png");
     }
 
     async function tryGenerateAIImage(prompt, aspectRatio) {
-      // 1st & 2nd Choice: Imagen 4.0 & Imagen 3.0
-      const imagenModels = [
-        "models/imagen-4.0-generate-001:predict",
-        "models/imagen-3.0-generate-002:predict"
-      ];
-      for (const model of imagenModels) {
-        try {
-          const res = await callBackendProxy(model, {
-            instances: [{ prompt }],
-            parameters: { sampleCount: 1, aspectRatio }
-          }, 1);
-          const b64 = res?.predictions?.[0]?.bytesBase64Encoded;
-          if (b64) return { url: `data:image/png;base64,${b64}`, source: "AI STUDIO RENDER" };
-        } catch (_) {}
-      }
+      const errors = [];
 
-      // 3rd & 4th Choice: Gemini Native Image Generation
+      // 1. Gemini 3 & 2.5 Native Image Generation (支援免費層與最新金鑰)
       const geminiImgModels = [
-        "models/gemini-2.5-flash-image:generateContent",
-        "models/gemini-2.0-flash-exp-image-generation:generateContent"
+        "models/gemini-3.1-flash-image-preview:generateContent",
+        "models/gemini-3-pro-image-preview:generateContent",
+        "models/gemini-2.5-flash-image:generateContent"
       ];
       for (const model of geminiImgModels) {
         try {
@@ -1042,12 +905,35 @@
           const imgPart = parts.find(p => p.inlineData?.data);
           if (imgPart) {
             const mime = imgPart.inlineData.mimeType || "image/png";
-            return { url: `data:${mime};base64,${imgPart.inlineData.data}`, source: "GEMINI IMAGE RENDER" };
+            return { url: `data:${mime};base64,${imgPart.inlineData.data}`, source: "AI 3D STUDIO RENDER", errorDetail: null };
           }
-        } catch (_) {}
+          errors.push(`${model}: 回傳資料不含圖片`);
+        } catch (e) {
+          errors.push(e.message);
+        }
       }
 
-      return null;
+      // 2. Imagen 4.0 & 3.0 Predict Models
+      const imagenModels = [
+        "models/imagen-4.0-generate-001:predict",
+        "models/imagen-4.0-fast-generate-001:predict",
+        "models/imagen-3.0-generate-002:predict"
+      ];
+      for (const model of imagenModels) {
+        try {
+          const res = await callBackendProxy(model, {
+            instances: [{ prompt }],
+            parameters: { sampleCount: 1, aspectRatio }
+          }, 1);
+          const b64 = res?.predictions?.[0]?.bytesBase64Encoded;
+          if (b64) return { url: `data:image/png;base64,${b64}`, source: "IMAGEN 3D RENDER", errorDetail: null };
+          errors.push(`${model}: 回傳資料不含圖片`);
+        } catch (e) {
+          errors.push(e.message);
+        }
+      }
+
+      return { url: null, source: "STUDIO BLUEPRINT", errorDetail: errors[0] || "無法取得 AI 繪圖模型回應" };
     }
 
     // =========================================================================
@@ -1103,8 +989,8 @@
     {"name": "點綴色名稱", "hex": "#HEXCODE"},
     {"name": "碳纖維/金屬色", "hex": "#HEXCODE"}
   ],
-  "bikePromptEn": "Detailed studio product photography prompt in English for a full side-three-quarter view of a MotoGP prototype racing motorcycle with this exact custom livery, racing number #${riderNum}, aerodynamic carbon winglets, dark obsidian wind-tunnel studio lighting, 8k photorealistic",
-  "helmetPromptEn": "Detailed studio product photography prompt in English for a full-face carbon fiber MotoGP racing helmet matching this exact custom livery, racing number #${riderNum}, iridium visor, aerodynamic rear spoiler, dark obsidian studio lighting, 8k photorealistic"
+  "bikePromptEn": "Photorealistic 3D studio product photography of a full MotoGP prototype racing motorcycle on a paddock stand inside a dark high-tech aero garage, three-quarter front-side angle, custom ${styleObj.en} livery with intricate decals, racing number #${riderNum}, carbon fiber winglets, titanium exhaust, dramatic overhead studio strip lighting, 8k ultra detailed",
+  "helmetPromptEn": "Photorealistic 3D studio product photography of a full-face carbon fiber MotoGP racing helmet resting on a dark carbon display pad in an aero studio, three-quarter angle, matching custom ${styleObj.en} livery decals, racing number #${riderNum} on the side, rainbow iridium visor, aerodynamic rear spoiler, dramatic studio lighting, 8k ultra detailed"
 }`;
 
         const specRes = await callBackendProxy("models/gemini-3.5-flash-lite:generateContent", {
@@ -1119,8 +1005,8 @@
         const cleanedJson = rawJsonText.replace(/```json|```/g, "").trim();
         const spec = JSON.parse(cleanedJson);
 
-        loadingStage.textContent = "步驟 2/2：正在同步渲染賽車車身與同套安全帽概念圖...";
-        loadingSub.textContent = "DUAL-VIEW RENDERING PIPELINE ACTIVE";
+        loadingStage.textContent = "步驟 2/2：正在同步渲染 3D 寫實賽車車身與安全帽概念圖...";
+        loadingSub.textContent = "CALLING GEMINI 3 IMAGE / IMAGEN 4 STUDIO ENGINE";
 
         const allElementsEn = [
           ...chosenLabels.map(l => {
@@ -1130,8 +1016,8 @@
           ...customTags
         ].join(", ");
 
-        const fallbackBikePrompt = `Studio side-three-quarter view of a MotoGP prototype racing motorcycle, ${styleObj.promptEn}, featuring ${allElementsEn}, racing number #${riderNum}, ${colorPref}, carbon fiber aerodynamic winglets, dramatic dark studio lighting, photorealistic 8k`;
-        const fallbackHelmetPrompt = `Studio three-quarter view of a MotoGP full-face carbon fiber racing helmet, ${styleObj.promptEn}, featuring ${allElementsEn}, racing number #${riderNum}, ${colorPref}, tinted aerodynamic visor, dramatic dark studio lighting, photorealistic 8k`;
+        const fallbackBikePrompt = `Photorealistic 3D studio photography of a MotoGP prototype racing motorcycle inside a dark aero garage, ${styleObj.promptEn}, featuring ${allElementsEn}, racing number #${riderNum}, ${colorPref}, carbon fiber aerodynamic winglets, dramatic studio lighting, 8k`;
+        const fallbackHelmetPrompt = `Photorealistic 3D studio photography of a MotoGP full-face carbon fiber racing helmet, ${styleObj.promptEn}, featuring ${allElementsEn}, racing number #${riderNum}, ${colorPref}, iridium visor, dramatic studio lighting, 8k`;
 
         const [bikeAI, helmetAI] = await Promise.all([
           tryGenerateAIImage(spec.bikePromptEn || fallbackBikePrompt, "16:9"),
@@ -1140,6 +1026,7 @@
 
         const bikeFinalUrl = bikeAI?.url || generateStudioFallbackRender("bike", spec, styleObj, riderNum, customTags);
         const helmetFinalUrl = helmetAI?.url || generateStudioFallbackRender("helmet", spec, styleObj, riderNum, customTags);
+        const fallbackReason = (!bikeAI?.url || !helmetAI?.url) ? (bikeAI?.errorDetail || helmetAI?.errorDetail) : null;
 
         const resultObj = {
           id: Date.now(),
@@ -1147,23 +1034,27 @@
           riderNum,
           spec,
           bikeUrl: bikeFinalUrl,
-          bikeSource: bikeAI?.source || "STUDIO BLUEPRINT",
+          bikeSource: bikeAI?.url ? bikeAI.source : "STUDIO BLUEPRINT",
           helmetUrl: helmetFinalUrl,
-          helmetSource: helmetAI?.source || "STUDIO BLUEPRINT"
+          helmetSource: helmetAI?.url ? helmetAI.source : "STUDIO BLUEPRINT",
+          fallbackReason
         };
 
         state.currentResult = resultObj;
         state.history.unshift(resultObj);
         state.history = state.history.slice(0, 6);
         try {
-          localStorage.setItem("motogp_livery_history_v2", JSON.stringify(state.history));
+          localStorage.setItem("motogp_livery_history_v3", JSON.stringify(state.history));
         } catch (_) {}
 
         renderResult(resultObj);
         renderHistory();
-        showToast("專屬車身與安全帽彩繪生成完成！", "success");
+        if (fallbackReason) {
+          showToast("已生成規格書，但 AI 3D 繪圖模型回傳限制（請查看黃色提示框）", "warn");
+        } else {
+          showToast("3D 寫實車身與安全帽彩繪渲染完成！", "success");
+        }
 
-        // Start 8s cooldown
         startCooldown(8);
       } catch (err) {
         console.error("Generation error:", err);
@@ -1199,6 +1090,15 @@
       document.getElementById("empty-state").classList.add("hidden");
       document.getElementById("result-gallery").classList.remove("hidden");
       document.getElementById("spec-sheet").classList.remove("hidden");
+
+      const fallbackNotice = document.getElementById("fallback-notice");
+      const fallbackReasonEl = document.getElementById("fallback-reason");
+      if (res.fallbackReason) {
+        fallbackNotice.classList.remove("hidden");
+        fallbackReasonEl.textContent = `原因診斷：${res.fallbackReason}`;
+      } else {
+        fallbackNotice.classList.add("hidden");
+      }
 
       document.getElementById("bike-image").src = res.bikeUrl;
       document.getElementById("helmet-image").src = res.helmetUrl;
@@ -1275,11 +1175,10 @@
 
     document.getElementById("clear-history-btn").addEventListener("click", () => {
       state.history = [];
-      localStorage.removeItem("motogp_livery_history_v2");
+      localStorage.removeItem("motogp_livery_history_v3");
       renderHistory();
     });
 
-    // Download Handlers
     function downloadDataUrl(dataUrl, filename) {
       const a = document.createElement("a");
       a.href = dataUrl;
@@ -1299,7 +1198,6 @@
       downloadDataUrl(state.currentResult.helmetUrl, `motogp-helmet-${state.currentResult.riderNum}.png`);
     });
 
-    // Initial Render
     renderStyles();
     renderElements();
     renderHistory();
