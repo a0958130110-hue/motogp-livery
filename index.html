@@ -1,1401 +1,1308 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AERO-LAB // MotoGP 賽車車身與安全帽彩繪設計工作室</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter, JetBrains Mono & Noto Sans TC -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        obsidian: '#0B0D10',
-                        panel: '#14181F',
-                        panelHover: '#1B2029',
-                        racingRed: '#E10600',
-                        electricCyan: '#00E5FF',
-                        champGold: '#F59E0B',
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AERO-LAB // MotoGP 賽車車身與安全帽彩繪設計工作室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090A0F',
+            carbon: '#12141D',
+            panel: '#171A26',
+            racingRed: '#E10600',
+            racingGold: '#F59E0B',
+            cyanTelemetry: '#06B6D4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            display: ['Chakra Petch', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
         }
-    </script>
-    <style>
-        /* 碳纖維編織紋理與黑曜石深色背景 */
-        body {
-            background-color: #0B0D10;
-            background-image: 
-                radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
-                radial-gradient(rgba(255, 255, 255, 0.025) 1px, #0B0D10 0);
-            background-size: 16px 16px;
-            background-position: 0 0, 8px 8px;
-            color: #F8FAFC;
-        }
-        /* 自訂捲軸樣式 */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0D10;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #272D38;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #E10600;
-        }
-        /* 玻璃擬態面板 */
-        .glass-panel {
-            background: rgba(20, 24, 31, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        /* 遙測掃描線動畫 */
-        .telemetry-scanline {
-            background: linear-gradient(to bottom, transparent 50%, rgba(0, 229, 255, 0.07) 51%, transparent 52%);
-            background-size: 100% 8px;
-            animation: scan 4s linear infinite;
-        }
-        @keyframes scan {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 100%; }
-        }
-        @keyframes pulse-border {
-            0%, 100% { border-color: rgba(225, 6, 0, 0.55); box-shadow: 0 0 16px rgba(225, 6, 0, 0.25); }
-            50% { border-color: rgba(245, 158, 11, 0.75); box-shadow: 0 0 24px rgba(245, 158, 11, 0.3); }
-        }
-        .generating-glow {
-            animation: pulse-border 2s infinite ease-in-out;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090A0F;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(225, 6, 0, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.08), transparent 40%),
+        linear-gradient(135deg, #090A0F 25%, #0D0F17 25%, #0D0F17 50%, #090A0F 50%, #090A0F 75%, #0D0F17 75%, #0D0F17 100%);
+      background-size: 100% 100%, 100% 100%, 16px 16px;
+      color: #F8FAFC;
+    }
+    .glass-panel {
+      background: rgba(18, 20, 29, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .telemetry-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(300%); }
+    }
+    .animate-scanline {
+      animation: scanline 2.4s linear infinite;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090A0F; }
+    ::-webkit-scrollbar-thumb { background: #2A2F42; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E10600; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-racingRed selection:text-white">
 
-    <!-- 頂部導覽列 -->
-    <header class="sticky top-0 z-40 glass-panel border-b border-white/10 px-4 sm:px-6 py-3.5">
-        <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-racingRed to-red-800 flex items-center justify-center shadow-lg shadow-racingRed/30">
-                    <i data-lucide="gauge" class="w-5 h-5 text-white"></i>
-                </div>
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="font-mono text-xs font-bold tracking-widest text-champGold uppercase">AERO-LAB STUDIO</span>
-                        <!-- 安全連線狀態膠囊（零金鑰訪客體驗標示） -->
-                        <span id="security-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-medium bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span>安全連線：無需金鑰即可使用</span>
-                        </span>
-                    </div>
-                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white mt-0.5">MotoGP 賽車車身與安全帽彩繪設計工作室</h1>
-                </div>
-            </div>
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button id="btn-random" type="button" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-slate-200 flex items-center gap-2 transition active:scale-95 cursor-pointer">
-                    <i data-lucide="shuffle" class="w-4 h-4 text-champGold"></i>
-                    <span>隨機靈感配置</span>
-                </button>
-                <button id="btn-reset" type="button" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-slate-300 flex items-center gap-2 transition active:scale-95 cursor-pointer">
-                    <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-400"></i>
-                    <span class="hidden sm:inline">重設參數</span>
-                </button>
-            </div>
+  <!-- QR Code Share Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="glass-panel border border-white/15 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button id="close-qr-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 flex items-center justify-center transition">
+        ✕
+      </button>
+      <div class="flex items-center gap-2 text-xs font-mono text-racingGold uppercase tracking-widest mb-1">
+        <span>EXHIBITION & MOBILE ACCESS</span>
+      </div>
+      <h3 class="text-xl font-bold text-white mb-2">掃描 QR Code 立即體驗</h3>
+      <p class="text-xs text-slate-400 mb-5 leading-relaxed">
+        訪客使用手機相機掃描下方 QR Code，即可免設定金鑰直接設計並生成專屬 MotoGP 賽車與安全帽彩繪。
+      </p>
+
+      <div class="bg-white p-4 rounded-2xl mx-auto w-56 h-56 flex items-center justify-center shadow-inner mb-4 relative">
+        <img id="qr-image" src="" alt="MotoGP Livery Studio QR Code" class="w-full h-full object-contain rounded-lg" />
+      </div>
+
+      <div class="bg-obsidian/90 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2 mb-4">
+        <span id="share-url-text" class="text-xs font-mono text-slate-300 truncate">https://a0958130110-hue.github.io/motogp-livery/</span>
+        <button id="copy-url-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-racingRed hover:bg-red-600 text-white text-xs font-semibold transition">
+          複製網址
+        </button>
+      </div>
+
+      <div class="flex gap-2">
+        <a id="download-qr-btn" href="#" download="motogp-livery-qrcode.png" target="_blank" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-center text-xs font-semibold text-white transition">
+          下載 QR Code 圖檔
+        </a>
+        <button id="close-qr-btn-bottom" type="button" class="px-4 py-2.5 rounded-xl border border-white/10 hover:bg-white/5 text-xs text-slate-300 transition">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10 px-4 sm:px-6 py-3.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-racingRed to-red-800 flex items-center justify-center shadow-lg shadow-racingRed/30 border border-white/15 shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 0 0-9 9c0 2.5 1 4.8 2.6 6.4M21 12a9 9 0 0 0-9-9m5.6 15.4A8.96 8.96 0 0 0 21 12m-9 0 4-4m-4 4a1.5 1.5 0 1 0 0 .01" />
+          </svg>
         </div>
-    </header>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-0.5">
+            <span class="font-mono text-xs font-bold tracking-widest text-racingGold">AERO-LAB // MOTOGP</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              安全連線：無需金鑰即可使用
+            </span>
+          </div>
+          <h1 class="text-base sm:text-xl font-black tracking-tight text-white">
+            MotoGP 賽車車身與安全帽彩繪設計工作室
+          </h1>
+        </div>
+      </div>
 
-    <!-- 通知訊息提示條 (取代 alert) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+      <div class="flex items-center gap-2">
+        <button id="random-btn" type="button" title="隨機靈感配置" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-racingGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span class="hidden sm:inline">隨機靈感</span>
+        </button>
+        <button id="reset-btn" type="button" title="重設所有選項" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0-5v5h5" />
+          </svg>
+          <span class="hidden sm:inline">重設</span>
+        </button>
+        <button id="open-qr-btn" type="button" class="px-3.5 py-2 rounded-xl bg-racingGold/15 hover:bg-racingGold/25 border border-racingGold/40 text-racingGold text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3h3v4h-3v-4zm4-3h3v3h-3v-3zm0 5h3v2h-3v-2z" />
+          </svg>
+          <span>分享 / QR Code</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <!-- 主工作區：左右雙欄響應式佈局 -->
-    <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- 左側面板：步驟式塗裝配置器 (5 columns on lg) -->
-        <section class="lg:col-span-5 flex flex-col gap-5">
-            
-            <!-- STEP 01: 主要風格選擇 -->
-            <div class="glass-panel rounded-2xl p-5 shadow-xl">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-racingRed text-white font-mono text-xs font-bold flex items-center justify-center">01</span>
-                        <h2 class="text-base font-bold text-white">主要風格選擇 <span class="text-xs font-normal text-slate-400 ml-1">Primary Livery Style</span></h2>
-                    </div>
-                    <span id="selected-style-badge" class="text-xs font-mono font-semibold text-champGold bg-champGold/15 border border-champGold/30 px-2.5 py-0.5 rounded-full">日系風格</span>
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Column: Configuration Studio (5 cols) -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- Step 01: Primary Style -->
+      <div class="glass-panel border border-white/10 rounded-2xl p-5 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-racingRed text-white font-mono text-xs font-bold">01</span>
+            <h2 class="text-base font-bold text-white">主要風格選擇 <span class="text-xs font-mono text-slate-400 font-normal ml-1">Primary Style</span></h2>
+          </div>
+          <span id="selected-style-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-racingGold/15 text-racingGold border border-racingGold/30">
+            日系風格
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 mb-4">選擇定調車體與安全帽的文化視覺語彙，下方元素區將以金色圓點標示推薦搭配。</p>
+
+        <div id="style-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Step 02: Livery Elements & Custom Input -->
+      <div class="glass-panel border border-white/10 rounded-2xl p-5 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-racingRed text-white font-mono text-xs font-bold">02</span>
+            <h2 class="text-base font-bold text-white">彩繪元素與材質 <span class="text-xs font-mono text-slate-400 font-normal ml-1">Elements</span></h2>
+          </div>
+          <span id="element-count-badge" class="text-xs font-mono text-slate-400">已選 2 項</span>
+        </div>
+
+        <!-- Category A -->
+        <div class="mb-4">
+          <div class="text-xs font-semibold text-slate-300 mb-2 flex items-center justify-between">
+            <span>文化與藝術圖騰</span>
+            <span class="text-[11px] text-racingGold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-racingGold inline-block"></span>風格推薦</span>
+          </div>
+          <div id="motif-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Category B -->
+        <div class="mb-5">
+          <div class="text-xs font-semibold text-slate-300 mb-2">賽道與材質質感</div>
+          <div id="material-tags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Other / Custom Elements Box -->
+        <div class="border-t border-white/10 pt-4">
+          <label class="block text-xs font-bold text-racingGold mb-1.5">
+            其他（自訂元素與專屬細節）
+          </label>
+          <p class="text-[11px] text-slate-400 mb-2.5">
+            內建元素沒有你想要的嗎？直接輸入任何圖騰、動物、文字、配色或信仰符號（按 Enter 或點擊新增）：
+          </p>
+
+          <div class="flex gap-2 mb-2.5">
+            <input id="custom-tag-input" type="text" maxlength="30" placeholder="例如：金色閃電、櫻花、黑豹、台灣藍鵲..." class="flex-1 bg-obsidian border border-white/15 focus:border-racingGold focus:outline-none rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500" />
+            <button id="add-custom-tag-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-racingGold hover:text-obsidian text-white text-xs font-bold transition shrink-0">
+              + 新增
+            </button>
+          </div>
+
+          <div id="custom-tags-list" class="flex flex-wrap gap-1.5 mb-3"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5">
+            <div>
+              <label for="rider-number" class="block text-[11px] text-slate-400 mb-1">專屬賽車編號</label>
+              <input id="rider-number" type="text" maxlength="3" value="88" placeholder="1-999" class="w-full bg-obsidian border border-white/15 focus:border-racingRed focus:outline-none rounded-xl px-3 py-2 text-xs font-mono font-bold text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="color-preference" class="block text-[11px] text-slate-400 mb-1">指定主配色（選填）</label>
+              <input id="color-preference" type="text" maxlength="40" placeholder="例如：消光黑配緋紅與燙金" class="w-full bg-obsidian border border-white/15 focus:border-racingRed focus:outline-none rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="custom-notes" class="block text-[11px] text-slate-400 mb-1">補充塗裝描述（選填，限 200 字）</label>
+            <textarea id="custom-notes" rows="2" maxlength="200" placeholder="描述你想呈現在整流罩側面、定風翼或安全帽頭頂的細節..." class="w-full bg-obsidian border border-white/15 focus:border-racingRed focus:outline-none rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 resize-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 03: Generate CTA -->
+      <div class="glass-panel border border-white/10 rounded-2xl p-5 shadow-xl">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="px-2 py-0.5 rounded-md bg-racingRed text-white font-mono text-xs font-bold">03</span>
+          <h2 class="text-base font-bold text-white">AI 同步渲染與策展規格書 <span class="text-xs font-mono text-slate-400 font-normal ml-1">Dual Render</span></h2>
+        </div>
+
+        <button id="generate-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-racingRed via-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-racingRed/30 border border-white/15 flex items-center justify-center gap-2.5 transition active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" />
+          </svg>
+          <span id="generate-btn-text">生成專屬車身與安全帽彩繪</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Column: Showcase & Curatorial Spec Sheet (7 cols) -->
+    <section class="lg:col-span-7 flex flex-col gap-5">
+
+      <!-- Showcase Card -->
+      <div class="glass-panel border border-white/10 rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col relative overflow-hidden">
+        <!-- View Switcher & Download Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 z-10">
+          <div class="inline-flex p-1 rounded-xl bg-obsidian border border-white/10">
+            <button type="button" data-view="both" class="view-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-racingRed text-white transition">
+              車身 + 安全帽總覽
+            </button>
+            <button type="button" data-view="bike" class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+              MotoGP 賽車車身
+            </button>
+            <button type="button" data-view="helmet" class="view-tab px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+              選手安全帽
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="download-bike-btn" type="button" disabled class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 disabled:opacity-40 disabled:pointer-events-none border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5 text-cyanTelemetry" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5m0 0 5-5m-5 5V3" />
+              </svg>
+              下載車身圖
+            </button>
+            <button id="download-helmet-btn" type="button" disabled class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 disabled:opacity-40 disabled:pointer-events-none border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5 text-racingGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5m0 0 5-5m-5 5V3" />
+              </svg>
+              下載安全帽圖
+            </button>
+          </div>
+        </div>
+
+        <!-- Viewport -->
+        <div id="canvas-viewport" class="min-h-[380px] sm:min-h-[440px] rounded-2xl bg-obsidian/95 telemetry-grid border border-white/10 p-4 flex flex-col items-center justify-center relative overflow-hidden">
+
+          <!-- Loading Overlay -->
+          <div id="loading-overlay" class="hidden absolute inset-0 z-30 bg-obsidian/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-full h-16 bg-gradient-to-b from-transparent via-racingRed/20 to-transparent absolute top-0 left-0 animate-scanline pointer-events-none"></div>
+            <div class="w-14 h-14 rounded-2xl border-2 border-racingRed border-t-transparent animate-spin mb-4"></div>
+            <p id="loading-stage" class="text-sm sm:text-base font-bold text-white mb-1">正在計算空氣力學塗裝配置...</p>
+            <p id="loading-sub" class="text-xs font-mono text-slate-400">CONNECTING TO AERO-LAB CLOUD PIPELINE</p>
+          </div>
+
+          <!-- Empty Blueprint State -->
+          <div id="empty-state" class="text-center max-w-md py-6 px-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-racingGold mb-4">
+              <span class="w-2 h-2 rounded-full bg-racingGold"></span>
+              READY FOR LIVERY GENERATION
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mb-2">等待啟動雙視角塗裝渲染</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
+              在左側選擇偏好的文化主風格、搭配多種空氣力學材質，或於「其他」欄位輸入專屬自訂元素，系統將同步打造整車整流罩與同套安全帽概念設計。
+            </p>
+            <!-- Error Alert Box -->
+            <div id="error-box" class="hidden text-left bg-red-950/80 border border-racingRed/60 rounded-xl p-3.5 text-xs text-red-200 font-mono break-words leading-relaxed"></div>
+          </div>
+
+          <!-- Generated Gallery -->
+          <div id="result-gallery" class="hidden w-full flex flex-col gap-4">
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+              <!-- Bike Card -->
+              <div id="bike-card" class="md:col-span-7 bg-carbon border border-white/10 rounded-xl overflow-hidden flex flex-col">
+                <div class="px-3.5 py-2 border-b border-white/10 flex items-center justify-between bg-black/30">
+                  <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-racingRed"></span>
+                    MotoGP 原型賽車全整流罩
+                  </span>
+                  <span id="bike-render-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">16:9 STUDIO</span>
                 </div>
-                <p class="text-xs text-slate-400 mb-3.5">選擇定調車體與安全帽的文化視覺語彙，下方元素庫將以金色圓點標示推薦搭配。</p>
-                
-                <div id="style-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <!-- 由 JS 動態渲染 5 張風格卡片 -->
+                <div class="relative flex-1 bg-black flex items-center justify-center min-h-[230px]">
+                  <img id="bike-image" src="" alt="MotoGP 賽車彩繪渲染圖" class="w-full h-full object-contain" />
                 </div>
+              </div>
+
+              <!-- Helmet Card -->
+              <div id="helmet-card" class="md:col-span-5 bg-carbon border border-white/10 rounded-xl overflow-hidden flex flex-col">
+                <div class="px-3.5 py-2 border-b border-white/10 flex items-center justify-between bg-black/30">
+                  <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-racingGold"></span>
+                    同套選手碳纖維安全帽
+                  </span>
+                  <span id="helmet-render-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-400">1:1 HELMET</span>
+                </div>
+                <div class="relative flex-1 bg-black flex items-center justify-center min-h-[230px]">
+                  <img id="helmet-image" src="" alt="MotoGP 安全帽彩繪渲染圖" class="w-full h-full object-contain" />
+                </div>
+              </div>
             </div>
 
-            <!-- STEP 02: 彩繪元素與「其他（自訂元素）」 -->
-            <div class="glass-panel rounded-2xl p-5 shadow-xl">
-                <div class="flex items-center justify-between mb-3.5">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-champGold text-obsidian font-mono text-xs font-bold flex items-center justify-center">02</span>
-                        <h2 class="text-base font-bold text-white">彩繪元素與自訂細節 <span class="text-xs font-normal text-slate-400 ml-1">Motifs & Materials</span></h2>
-                    </div>
-                    <span id="element-count-badge" class="text-xs font-mono text-slate-300 bg-white/10 px-2.5 py-0.5 rounded-full">已選 4 項</span>
-                </div>
+            <p class="text-[11px] text-slate-400 text-center">
+              手機用戶（如 LINE / IG 內建瀏覽器）若點擊下載按鈕無反應，請直接<span class="text-racingGold font-semibold">長按上方圖片</span>即可儲存原始高畫質圖檔。
+            </p>
+          </div>
+        </div>
+      </div>
 
-                <!-- Group A: 文化與藝術圖騰 -->
-                <div class="mb-4">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-champGold"></i>
-                            文化與藝術圖騰
-                        </span>
-                        <span class="text-[11px] text-champGold/90 flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-champGold inline-block"></span> 風格推薦搭配
-                        </span>
-                    </div>
-                    <div id="cultural-elements-grid" class="flex flex-wrap gap-2">
-                        <!-- JS 動態渲染 -->
-                    </div>
-                </div>
+      <!-- Curatorial Design Spec Sheet -->
+      <div id="spec-sheet" class="hidden glass-panel border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4 mb-4">
+          <div>
+            <div class="text-[11px] font-mono text-racingGold uppercase tracking-widest mb-1">CURATORIAL LIVERY SPECIFICATION</div>
+            <h3 id="spec-title" class="text-lg sm:text-xl font-black text-white">專屬塗裝設計規格書</h3>
+          </div>
+          <span id="spec-code" class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-cyanTelemetry">SPEC-GP26</span>
+        </div>
 
-                <!-- Group B: 賽道與材質質感 -->
-                <div class="mb-4">
-                    <span class="text-xs font-semibold text-slate-300 flex items-center gap-1.5 mb-2">
-                        <i data-lucide="layers" class="w-3.5 h-3.5 text-electricCyan"></i>
-                        賽道與材質質感
-                    </span>
-                    <div id="material-elements-grid" class="flex flex-wrap gap-2">
-                        <!-- JS 動態渲染 -->
-                    </div>
-                </div>
+        <p id="spec-concept" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5"></p>
 
-                <!-- Group C: 其他（自訂元素與專屬細節） -->
-                <div class="pt-3.5 border-t border-white/10">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <button id="toggle-custom-btn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-champGold/15 hover:bg-champGold/25 border border-champGold/40 text-champGold text-xs font-bold transition cursor-pointer">
-                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                            <span>其他（自訂元素與專屬細節）</span>
-                        </button>
-                        <span id="custom-tag-limit-hint" class="text-[11px] font-mono text-slate-400">1 / 8 組標籤</span>
-                    </div>
+        <!-- Color Palette Swatches -->
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-300 mb-2.5 flex items-center justify-between">
+            <span>專屬塗裝色票系統（點擊色塊可複製 Hex 色碼）</span>
+            <span class="text-[11px] font-mono text-slate-500">CLICK TO COPY</span>
+          </div>
+          <div id="palette-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
 
-                    <div class="bg-obsidian/85 border border-white/10 rounded-xl p-3.5 space-y-3">
-                        <div class="flex gap-2">
-                            <input id="custom-tag-input" type="text" maxlength="30" placeholder="輸入自訂元素 (如：車號 #88、櫻花飛舞、紫金撞色)" 
-                                class="flex-1 bg-panel border border-white/15 focus:border-champGold rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition">
-                            <button id="add-custom-tag-btn" type="button" class="px-3.5 py-2 rounded-xl bg-champGold hover:bg-amber-400 text-obsidian font-bold text-xs sm:text-sm whitespace-nowrap transition active:scale-95 cursor-pointer">
-                                新增
-                            </button>
-                        </div>
+        <!-- Aerodynamic Breakdown -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3.5">
+            <div class="text-[11px] font-mono text-racingRed font-bold mb-1">FAIRING & AERO FLOW</div>
+            <p id="spec-bike-detail" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+          <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3.5">
+            <div class="text-[11px] font-mono text-racingGold font-bold mb-1">HELMET VISOR & SHELL</div>
+            <p id="spec-helmet-detail" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
 
-                        <!-- 已新增的自訂元素標籤 -->
-                        <div id="custom-tags-container" class="flex flex-wrap gap-1.5 min-h-[24px]">
-                            <!-- JS 動態渲染 -->
-                        </div>
+      <!-- Design History -->
+      <div id="history-panel" class="hidden glass-panel border border-white/10 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold text-slate-300">近期設計紀錄（點擊可切換檢視）</span>
+          <button id="clear-history-btn" type="button" class="text-[11px] text-slate-500 hover:text-racingRed transition">清除紀錄</button>
+        </div>
+        <div id="history-list" class="flex gap-3 overflow-x-auto pb-1"></div>
+      </div>
 
-                        <!-- 額外自由描述欄位 (上限 200 字) -->
-                        <div>
-                            <div class="flex items-center justify-between mb-1">
-                                <label for="custom-notes-input" class="text-[11px] font-medium text-slate-400">補充塗裝指令 / 配色與氛圍描述（選填）：</label>
-                                <span id="notes-char-count" class="font-mono text-[10px] text-slate-500">0 / 200</span>
-                            </div>
-                            <textarea id="custom-notes-input" rows="2" maxlength="200" placeholder="例如：主色調採用消光深藍搭配螢光黃點綴，油箱上方繪製專屬獵鷹徽章，安全帽搭配電鍍藍鏡片..."
-                                class="w-full bg-panel border border-white/15 focus:border-champGold rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition resize-none"></textarea>
-                        </div>
-                    </div>
-                </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 後端代理設定（已綁定您的 Cloudflare Worker 網址，訪客無需設定任何金鑰）
+    // =========================================================================
+    const BACKEND_PROXY_URL = "https://motogp-livery-proxy.a0958130110.workers.dev";
+    const PUBLIC_SITE_URL = "https://a0958130110-hue.github.io/motogp-livery/";
+
+    // =========================================================================
+    // 2. 風格與元素資料庫
+    // =========================================================================
+    const STYLES = [
+      {
+        id: "japanese",
+        name: "日系風格",
+        en: "JAPANESE",
+        desc: "融合浮世繪巨浪、JDM 街頭競速字體、摺紙幾何線條與武士道極簡美學",
+        promptEn: "Japanese MotoGP racing livery, Ukiyo-e great wave motifs, JDM katakana typography, samurai armor geometric lines, crimson red, obsidian black, white and metallic gold accents",
+        recommended: ["浮世繪巨浪", "書法漢字", "鍛造碳纖維", "消光金屬漆"],
+        defaultColors: ["#0E1016", "#E10600", "#F8FAFC", "#D4AF37"]
+      },
+      {
+        id: "european",
+        name: "歐系風格",
+        en: "EUROPEAN",
+        desc: "義式與歐系廠隊空氣力學、三色旗流線、精密工程幾何與經典賽道塗裝",
+        promptEn: "European factory MotoGP prototype livery, Italian aerodynamic sweeping stripes, tricolore racing accents, precision engineering telemetry lines, glossy rosso corsa red, carbon fiber and pearl white",
+        recommended: ["經典賽道條紋", "風洞氣流導引線", "鍛造碳纖維", "電鍍鏡面"],
+        defaultColors: ["#D90429", "#11131A", "#F8FAFC", "#10B981"]
+      },
+      {
+        id: "chinese",
+        name: "中系風格",
+        en: "CHINESE",
+        desc: "東方潑墨筆觸、騰龍鱗甲紋理、青花瓷韻味與現代國潮競技配色",
+        promptEn: "Modern Chinese Guochao MotoGP racing livery, dynamic ink wash brush strokes, metallic dragon scale armor texture, imperial jade, vermilion red, ink black and liquid gold accents",
+        recommended: ["水墨筆觸", "龍鱗紋理", "書法漢字", "鈦合金燒色"],
+        defaultColors: ["#0B0D13", "#C81D25", "#EAB308", "#0D9488"]
+      },
+      {
+        id: "american",
+        name: "美系風格",
+        en: "AMERICAN",
+        desc: "美式肌肉車寬幅賽道條紋、星條元素、街頭塗鴉與高反差霓虹視覺",
+        promptEn: "American MotoGP racing livery, bold muscle car racing stripes, modern stars and dynamic chevron graphics, street art stencil details, navy blue, vibrant red, crisp white and neon cyan",
+        recommended: ["烈焰圖騰", "經典賽道條紋", "霓虹螢光線條", "電鍍鏡面"],
+        defaultColors: ["#0F172A", "#EF4444", "#F8FAFC", "#06B6D4"]
+      },
+      {
+        id: "factory",
+        name: "廠隊競速",
+        en: "FACTORY PRO",
+        desc: "頂級原型賽車裸露碳纖維、風洞氣流導引線與高辨識度螢光廠隊塗裝",
+        promptEn: "Factory MotoGP prototype testing and race livery, raw forged carbon fiber weave, wind tunnel aerodynamic airflow telemetry lines, neon volt yellow, stealth matte black and titanium accents",
+        recommended: ["鍛造碳纖維", "風洞氣流導引線", "幾何迷彩", "霓虹螢光線條"],
+        defaultColors: ["#090A0F", "#84CC16", "#06B6D4", "#E2E8F0"]
+      }
+    ];
+
+    const MOTIF_ELEMENTS = [
+      { label: "浮世繪巨浪", en: "Ukiyo-e wave pattern" },
+      { label: "水墨筆觸", en: "Chinese calligraphy ink wash strokes" },
+      { label: "龍鱗紋理", en: "iridescent dragon scale pattern" },
+      { label: "機械裝甲", en: "mecha cybernetic panel lines" },
+      { label: "幾何迷彩", en: "angular stealth geometric camouflage" },
+      { label: "經典賽道條紋", en: "classic high-speed racing stripes" },
+      { label: "烈焰圖騰", en: "aerodynamic stylized racing flames" },
+      { label: "書法漢字", en: "bold East Asian calligraphy kanji" }
+    ];
+
+    const MATERIAL_ELEMENTS = [
+      { label: "鍛造碳纖維", en: "exposed forged carbon fiber weave" },
+      { label: "消光金屬漆", en: "satin matte metallic finish" },
+      { label: "電鍍鏡面", en: "chrome mirror metallic accents" },
+      { label: "霓虹螢光線條", en: "glowing neon telemetry pinstripes" },
+      { label: "風洞氣流導引線", en: "aerodynamic wind-tunnel flow vectors" },
+      { label: "鈦合金燒色", en: "heat-treated iridescent titanium blue-gold gradient" }
+    ];
+
+    // =========================================================================
+    // 3. 狀態管理
+    // =========================================================================
+    let state = {
+      styleId: "japanese",
+      selectedElements: new Set(["浮世繪巨浪", "鍛造碳纖維"]),
+      customTags: [],
+      riderNumber: "88",
+      colorPreference: "",
+      customNotes: "",
+      currentView: "both",
+      isGenerating: false,
+      cooldownRemaining: 0,
+      currentResult: null,
+      history: []
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("motogp_livery_history_v2") || "[]");
+      if (Array.isArray(saved)) state.history = saved.slice(0, 6);
+    } catch (_) {}
+
+    // =========================================================================
+    // 4. DOM 參照與初始化
+    // =========================================================================
+    const styleGrid = document.getElementById("style-grid");
+    const motifTagsEl = document.getElementById("motif-tags");
+    const materialTagsEl = document.getElementById("material-tags");
+    const customTagsList = document.getElementById("custom-tags-list");
+    const customTagInput = document.getElementById("custom-tag-input");
+    const generateBtn = document.getElementById("generate-btn");
+    const generateBtnText = document.getElementById("generate-btn-text");
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-panel border-white/15 text-white",
+        success: "bg-emerald-950/95 border-emerald-500/40 text-emerald-200",
+        warn: "bg-amber-950/95 border-amber-500/40 text-amber-200",
+        error: "bg-red-950/95 border-racingRed/50 text-red-200"
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-medium backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function sanitizeText(str, maxLen = 40) {
+      return String(str || "")
+        .replace(/[<>"'&]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, maxLen);
+    }
+
+    function renderStyles() {
+      const currentStyle = STYLES.find(s => s.id === state.styleId) || STYLES[0];
+      document.getElementById("selected-style-badge").textContent = currentStyle.name;
+
+      styleGrid.innerHTML = STYLES.map(style => {
+        const active = style.id === state.styleId;
+        return `
+          <button type="button" data-style-id="${style.id}"
+            class="style-card text-left p-3.5 rounded-xl border transition-all ${
+              active
+                ? "bg-racingRed/15 border-racingRed shadow-lg shadow-racingRed/10"
+                : "bg-obsidian/70 border-white/10 hover:border-white/25"
+            }">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-sm font-bold text-white flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${active ? "bg-racingRed" : "bg-cyanTelemetry"}"></span>
+                ${style.name}
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">${style.en}</span>
             </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed line-clamp-2">${style.desc}</p>
+          </button>
+        `;
+      }).join("");
 
-            <!-- STEP 03: AI 同步渲染控制與主按鈕 -->
-            <div class="glass-panel rounded-2xl p-5 shadow-xl">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-6 h-6 rounded-lg bg-electricCyan text-obsidian font-mono text-xs font-bold flex items-center justify-center">03</span>
-                        <h2 class="text-base font-bold text-white">AI 同步渲染與策展規格書 <span class="text-xs font-normal text-slate-400 ml-1">Render & Brief</span></h2>
-                    </div>
-                </div>
+      document.querySelectorAll(".style-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.styleId = btn.dataset.styleId;
+          renderStyles();
+          renderElements();
+        });
+      });
+    }
 
-                <!-- 生成模式選擇 -->
-                <div class="grid grid-cols-3 gap-2 mb-4 bg-obsidian/70 p-1.5 rounded-xl border border-white/10">
-                    <button type="button" data-render-mode="both" class="render-mode-btn py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center gap-0.5 bg-white/15 text-white shadow cursor-pointer">
-                        <span>全套雙視角</span>
-                        <span class="text-[10px] font-normal text-champGold">車身 + 安全帽</span>
-                    </button>
-                    <button type="button" data-render-mode="bike" class="render-mode-btn py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center gap-0.5 text-slate-400 hover:text-white cursor-pointer">
-                        <span>僅 MotoGP 車身</span>
-                        <span class="text-[10px] font-normal text-slate-400">全整流罩細節</span>
-                    </button>
-                    <button type="button" data-render-mode="helmet" class="render-mode-btn py-2 px-2 rounded-lg text-xs font-bold transition flex flex-col items-center gap-0.5 text-slate-400 hover:text-white cursor-pointer">
-                        <span>僅選手安全帽</span>
-                        <span class="text-[10px] font-normal text-slate-400">空氣力學帽體</span>
-                    </button>
-                </div>
+    function renderElements() {
+      const currentStyle = STYLES.find(s => s.id === state.styleId) || STYLES[0];
+      const recommendedSet = new Set(currentStyle.recommended);
 
-                <button id="generate-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-racingRed via-red-600 to-racingRed hover:from-red-500 hover:to-racingRed text-white font-black text-base tracking-wide shadow-lg shadow-racingRed/30 hover:shadow-racingRed/50 transition-all flex items-center justify-center gap-3 active:scale-[0.99] cursor-pointer">
-                    <i data-lucide="wand-2" class="w-5 h-5"></i>
-                    <span id="generate-btn-text">生成專屬車身與安全帽彩繪</span>
-                </button>
-            </div>
+      const makeTagButton = (item) => {
+        const selected = state.selectedElements.has(item.label);
+        const isRec = recommendedSet.has(item.label);
+        return `
+          <button type="button" data-el="${item.label}"
+            class="el-chip px-3 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1.5 ${
+              selected
+                ? "bg-racingRed text-white border-racingRed shadow-sm"
+                : "bg-obsidian/80 text-slate-300 border-white/10 hover:border-white/30"
+            }">
+            ${isRec ? `<span class="w-1.5 h-1.5 rounded-full ${selected ? "bg-white" : "bg-racingGold"}"></span>` : ""}
+            <span>${item.label}</span>
+          </button>
+        `;
+      };
 
-        </section>
+      motifTagsEl.innerHTML = MOTIF_ELEMENTS.map(makeTagButton).join("");
+      materialTagsEl.innerHTML = MATERIAL_ELEMENTS.map(makeTagButton).join("");
 
-        <!-- 右側面板：Livery Showcase 展示畫布與策展規格書 (7 columns on lg) -->
-        <section class="lg:col-span-7 flex flex-col gap-5">
-            
-            <!-- 主展示畫布容器 -->
-            <div id="showcase-card" class="glass-panel rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col relative overflow-hidden">
-                
-                <!-- 畫布頂部工具列與視角切換 Tabs -->
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 z-10">
-                    <div class="flex items-center gap-1.5 bg-obsidian/90 p-1 rounded-xl border border-white/10">
-                        <button type="button" data-view-tab="overview" class="view-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-racingRed text-white transition cursor-pointer">
-                            車身 + 安全帽總覽
-                        </button>
-                        <button type="button" data-view-tab="bike" class="view-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">
-                            MotoGP 賽車車身
-                        </button>
-                        <button type="button" data-view-tab="helmet" class="view-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">
-                            選手安全帽
-                        </button>
-                    </div>
+      document.querySelectorAll(".el-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.el;
+          if (state.selectedElements.has(val)) {
+            state.selectedElements.delete(val);
+          } else {
+            state.selectedElements.add(val);
+          }
+          renderElements();
+        });
+      });
 
-                    <div class="flex items-center gap-2">
-                        <button id="btn-download-bike" type="button" disabled class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 disabled:opacity-40 disabled:pointer-events-none border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
-                            <i data-lucide="download" class="w-3.5 h-3.5 text-electricCyan"></i>
-                            <span>下載車身圖</span>
-                        </button>
-                        <button id="btn-download-helmet" type="button" disabled class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 disabled:opacity-40 disabled:pointer-events-none border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
-                            <i data-lucide="download" class="w-3.5 h-3.5 text-champGold"></i>
-                            <span>下載安全帽圖</span>
-                        </button>
-                    </div>
-                </div>
+      const totalCount = state.selectedElements.size + state.customTags.length;
+      document.getElementById("element-count-badge").textContent = `已選 ${totalCount} 項`;
+    }
 
-                <!-- 遙測載入覆蓋層 (Loading State) -->
-                <div id="loading-overlay" class="hidden absolute inset-0 z-30 bg-obsidian/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center telemetry-scanline">
-                    <div class="relative w-20 h-20 mb-5 flex items-center justify-center">
-                        <div class="absolute inset-0 rounded-full border-2 border-dashed border-champGold animate-spin" style="animation-duration: 6s;"></div>
-                        <div class="absolute inset-2 rounded-full border-2 border-racingRed border-t-transparent animate-spin"></div>
-                        <i data-lucide="cpu" class="w-7 h-7 text-white animate-pulse"></i>
-                    </div>
-                    <span class="font-mono text-xs tracking-widest text-champGold uppercase mb-1">WIND TUNNEL & LIVERY SYNTHESIS</span>
-                    <h3 id="loading-status-title" class="text-lg sm:text-xl font-black text-white mb-2">正在進行空氣力學曲面貼圖運算...</h3>
-                    <p id="loading-status-desc" class="text-xs text-slate-400 max-w-md mb-5">正在將您選擇的文化圖騰與材質光影映射至 MotoGP 整流罩定風翼與全罩式碳纖維安全帽曲面。</p>
-                    
-                    <!-- 遙測進度條 -->
-                    <div class="w-full max-w-sm bg-white/10 h-1.5 rounded-full overflow-hidden">
-                        <div id="telemetry-progress-bar" class="h-full bg-gradient-to-r from-racingRed via-champGold to-electricCyan w-1/4 transition-all duration-500"></div>
-                    </div>
-                    <div class="w-full max-w-sm flex justify-between font-mono text-[10px] text-slate-400 mt-2">
-                        <span>AERO-MESH: LOCKED</span>
-                        <span id="telemetry-percent">28%</span>
-                        <span>PBR-SHADER: ACTIVE</span>
-                    </div>
-                </div>
+    function renderCustomTags() {
+      customTagsList.innerHTML = state.customTags.map((tag, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-racingGold/15 border border-racingGold/40 text-racingGold text-xs font-medium">
+          <span># ${tag}</span>
+          <button type="button" data-idx="${idx}" class="remove-custom-tag hover:text-white font-bold">✕</button>
+        </span>
+      `).join("");
 
-                <!-- 圖像展示視窗 -->
-                <div id="canvas-viewport" class="min-h-[380px] sm:min-h-[440px] rounded-2xl bg-obsidian/90 border border-white/10 p-4 flex items-center justify-center relative">
-                    
-                    <!-- 初始空狀態 (Blueprint State) -->
-                    <div id="empty-state" class="text-center max-w-lg py-8 px-4">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-slate-300 mb-4">
-                            <span class="w-2 h-2 rounded-full bg-champGold animate-ping"></span>
-                            <span>READY FOR LIVERY GENERATION</span>
-                        </div>
-                        <!-- 向量賽車與安全帽線稿示意 -->
-                        <div class="flex items-center justify-center gap-6 my-4 opacity-85">
-                            <svg class="w-40 h-24 text-slate-400" viewBox="0 0 220 120" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M35 85 C20 85, 15 70, 28 60 L65 55 L95 35 L145 35 L175 58 L195 62 C205 65, 205 82, 190 85" stroke-linecap="round"/>
-                                <circle cx="48" cy="85" r="22" stroke="#E10600" stroke-width="2"/>
-                                <circle cx="48" cy="85" r="12" stroke-dasharray="3 3"/>
-                                <circle cx="172" cy="85" r="22" stroke="#F59E0B" stroke-width="2"/>
-                                <circle cx="172" cy="85" r="12" stroke-dasharray="3 3"/>
-                                <path d="M85 45 L130 45 L148 65 L75 65 Z" fill="rgba(225,6,0,0.14)" stroke="#E10600"/>
-                                <path d="M145 48 L168 42 L162 56" stroke="#F59E0B" stroke-width="2"/>
-                            </svg>
-                            <svg class="w-24 h-24 text-slate-400" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M25 65 C25 35, 50 20, 78 25 C98 28, 105 48, 102 72 L92 88 L35 88 C27 84, 25 75, 25 65 Z"/>
-                                <path d="M62 42 L102 46 L98 66 L58 62 Z" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="2"/>
-                                <path d="M22 52 L10 46 L18 64" stroke="#E10600" stroke-width="2"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">打造您的冠軍廠隊專屬塗裝</h3>
-                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
-                            在左側選擇偏好的文化主風格、搭配多種空氣力學材質與藝術圖騰，或於「其他」欄位輸入您的專屬元素，點擊生成按鈕即可獲得高解析度車身與安全帽概念渲染。
-                        </p>
-                        <div class="flex flex-wrap justify-center gap-2 text-[11px] font-mono text-slate-400">
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5">ZERO-KEY ACCESS</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5">AERO WINGLETS</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/5">MATCHING HELMET</span>
-                        </div>
-                    </div>
+      document.querySelectorAll(".remove-custom-tag").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.customTags.splice(Number(btn.dataset.idx), 1);
+          renderCustomTags();
+          renderElements();
+        });
+      });
+      renderElements();
+    }
 
-                    <!-- 生成結果展示網格 -->
-                    <div id="result-gallery" class="hidden w-full grid grid-cols-1 md:grid-cols-12 gap-4">
-                        <!-- MotoGP 賽車車身卡片 -->
-                        <div id="bike-render-card" class="md:col-span-7 flex flex-col bg-panel rounded-xl border border-white/10 overflow-hidden group">
-                            <div class="px-3.5 py-2 border-b border-white/10 flex items-center justify-between bg-black/30">
-                                <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-racingRed"></span>
-                                    MotoGP 賽車車身彩繪 (Full Fairing)
-                                </span>
-                                <span class="font-mono text-[10px] text-slate-400">1000CC PROTOTYPE</span>
-                            </div>
-                            <div class="relative flex-1 min-h-[260px] sm:min-h-[320px] bg-black flex items-center justify-center overflow-hidden">
-                                <img id="bike-image" src="" alt="MotoGP 賽車彩繪渲染圖" class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.02]">
-                                <div id="bike-placeholder-msg" class="hidden text-xs text-slate-400 p-4 text-center">本次僅生成安全帽視角</div>
-                            </div>
-                        </div>
+    function addCustomTag() {
+      const raw = customTagInput.value;
+      if (!raw.trim()) return;
+      const parts = raw.split(/[,，、;；]+/).map(s => sanitizeText(s, 30)).filter(Boolean);
+      for (const part of parts) {
+        if (state.customTags.length >= 8) {
+          showToast("自訂元素最多可新增 8 組", "warn");
+          break;
+        }
+        if (!state.customTags.includes(part)) {
+          state.customTags.push(part);
+        }
+      }
+      customTagInput.value = "";
+      renderCustomTags();
+    }
 
-                        <!-- 選手安全帽卡片 -->
-                        <div id="helmet-render-card" class="md:col-span-5 flex flex-col bg-panel rounded-xl border border-white/10 overflow-hidden group">
-                            <div class="px-3.5 py-2 border-b border-white/10 flex items-center justify-between bg-black/30">
-                                <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-champGold"></span>
-                                    同套選手安全帽 (FIM Spec)
-                                </span>
-                                <span class="font-mono text-[10px] text-slate-400">AERO SPOILER</span>
-                            </div>
-                            <div class="relative flex-1 min-h-[260px] sm:min-h-[320px] bg-black flex items-center justify-center overflow-hidden">
-                                <img id="helmet-image" src="" alt="MotoGP 選手安全帽彩繪渲染圖" class="w-full h-full object-cover transition duration-500 group-hover:scale-[1.02]">
-                                <div id="helmet-placeholder-msg" class="hidden text-xs text-slate-400 p-4 text-center">本次僅生成賽車車身視角</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    document.getElementById("add-custom-tag-btn").addEventListener("click", addCustomTag);
+    customTagInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addCustomTag();
+      }
+    });
 
-                <!-- 策展人設計理念與互動色票解析 (Curatorial Design Spec Sheet) -->
-                <div id="design-brief-panel" class="mt-4 rounded-2xl bg-obsidian/85 border border-white/10 p-4 sm:p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-                        <div class="flex items-center gap-2">
-                            <i data-lucide="file-text" class="w-4 h-4 text-champGold"></i>
-                            <h3 class="text-sm font-bold text-white">設計理念與互動色票規格書 <span class="text-xs font-normal text-slate-400 ml-1">點擊色票可複製色碼</span></h3>
-                        </div>
-                        <div id="palette-swatches" class="flex flex-wrap items-center gap-2">
-                            <!-- 互動色票圓點由 JS 動態填入 -->
-                        </div>
-                    </div>
-                    
-                    <div id="brief-content" class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <p class="text-slate-400 italic">尚未生成塗裝。點擊左側「生成專屬車身與安全帽彩繪」後，首席賽車塗裝設計師將在此為您解析整流罩空氣力學線條、安全帽視覺重心與色彩工程配置。</p>
-                    </div>
-                </div>
-            </div>
+    // View Switcher
+    function updateViewportLayout() {
+      document.querySelectorAll(".view-tab").forEach(tab => {
+        const active = tab.dataset.view === state.currentView;
+        tab.className = `view-tab px-3 py-1.5 rounded-lg text-xs transition ${
+          active ? "font-bold bg-racingRed text-white" : "font-medium text-slate-400 hover:text-white"
+        }`;
+      });
 
-            <!-- 底部歷史設計紀錄列 (Session Design History) -->
-            <div class="glass-panel rounded-2xl p-4 sm:p-5 shadow-xl">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2">
-                        <i data-lucide="history" class="w-4 h-4 text-champGold"></i>
-                        <h3 class="text-sm font-bold text-white">工作階段設計紀錄 <span class="text-xs font-normal text-slate-400 ml-1">Session History</span></h3>
-                    </div>
-                    <span id="history-count" class="text-xs font-mono text-slate-400">0 組紀錄</span>
-                </div>
-                
-                <div id="history-gallery" class="flex gap-3 overflow-x-auto pb-2 min-h-[84px] items-center">
-                    <div class="w-full text-center py-4 text-xs text-slate-500 border border-dashed border-white/10 rounded-xl">
-                        您生成的每一組車身與安全帽設計皆會自動保存於此，方便隨時點擊切換比較不同風格組合。
-                    </div>
-                </div>
-            </div>
+      const bikeCard = document.getElementById("bike-card");
+      const helmetCard = document.getElementById("helmet-card");
+      if (state.currentView === "both") {
+        bikeCard.classList.remove("hidden", "md:col-span-12");
+        bikeCard.classList.add("md:col-span-7");
+        helmetCard.classList.remove("hidden", "md:col-span-12");
+        helmetCard.classList.add("md:col-span-5");
+      } else if (state.currentView === "bike") {
+        bikeCard.classList.remove("hidden", "md:col-span-7");
+        bikeCard.classList.add("md:col-span-12");
+        helmetCard.classList.add("hidden");
+      } else {
+        helmetCard.classList.remove("hidden", "md:col-span-5");
+        helmetCard.classList.add("md:col-span-12");
+        bikeCard.classList.add("hidden");
+      }
+    }
 
-        </section>
-    </main>
+    document.querySelectorAll(".view-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.currentView = tab.dataset.view;
+        updateViewportLayout();
+      });
+    });
 
-    <script>
-        // =========================================================================
-        // 雙模式安全 API 架構設定區 (Dual-Mode Secure API Layer)
-        // =========================================================================
-        // 【部署指南】：
-        // 1. 當您將此網站部署到靜態網頁空間（如 GitHub Pages、Netlify、Vercel）時，
-        //    請將您架設好的 Cloudflare Worker 後端代理網址貼入下方引號中（例如：
-        //    const BACKEND_PROXY_URL = "https://motogp-livery-proxy.yourname.workers.dev";）。
-        //    這樣您的真實 API Key 將完全保存在後端加密環境變數，訪客無需設定即可直接使用！
-        // 2. 若維持空字串 ""，系統會自動使用目前執行環境提供的內建連線進行即時預覽與生成。
-        const BACKEND_PROXY_URL = "";
+    // Random & Reset
+    document.getElementById("random-btn").addEventListener("click", () => {
+      const randomStyle = STYLES[Math.floor(Math.random() * STYLES.length)];
+      state.styleId = randomStyle.id;
+      state.selectedElements.clear();
+      randomStyle.recommended.slice(0, 2).forEach(el => state.selectedElements.add(el));
+      const extraMat = MATERIAL_ELEMENTS[Math.floor(Math.random() * MATERIAL_ELEMENTS.length)];
+      state.selectedElements.add(extraMat.label);
+      const randomNum = String(Math.floor(Math.random() * 98) + 1);
+      document.getElementById("rider-number").value = randomNum;
+      renderStyles();
+      renderElements();
+      showToast(`已載入「${randomStyle.name}」隨機賽道靈感！`, "info");
+    });
 
-        // 安全防護參數常數
-        const COOLDOWN_SECONDS = 8;
-        const MAX_CUSTOM_TAGS = 8;
-        const MAX_TAG_LENGTH = 30;
-        const MAX_NOTES_LENGTH = 200;
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      state.styleId = "japanese";
+      state.selectedElements = new Set(["浮世繪巨浪", "鍛造碳纖維"]);
+      state.customTags = [];
+      document.getElementById("rider-number").value = "88";
+      document.getElementById("color-preference").value = "";
+      document.getElementById("custom-notes").value = "";
+      renderStyles();
+      renderCustomTags();
+      showToast("已重設所有設計參數", "info");
+    });
 
-        // =========================================================================
-        // 1. 核心資料定義 (五大文化主風格 & 兩大元素庫)
-        // =========================================================================
-        const PRIMARY_STYLES = [
-            {
-                id: 'japanese',
-                name: '日系風格',
-                enName: 'JAPANESE',
-                badge: 'Neo-Trad / 浮世繪 / JDM',
-                accent: '#E10600',
-                desc: '融合浮世繪巨浪、JDM 街頭競速字體、鋼彈機械裝甲線條與和風幾何家紋。',
-                recommended: ['ukiyoe', 'mecha', 'neon_glow', 'forged_carbon'],
-                promptKeywords: 'Japanese Neo-Trad and JDM motorsport livery aesthetic, Ukiyo-e wave motifs, sharp mecha armor panel lines, Japanese racing graphics, katana-inspired aerodynamic stripes'
-            },
-            {
-                id: 'european',
-                name: '歐系風格',
-                enName: 'EUROPEAN',
-                badge: '義式與德系廠隊空力美學',
-                accent: '#00E5FF',
-                desc: '義式純粹競速紅、德系精密工程幾何、經典賽道拉花與極簡空氣力學流線。',
-                recommended: ['classic_stripes', 'geometric_camo', 'matte_metallic', 'honeycomb_aero'],
-                promptKeywords: 'European Italian and German factory racing livery aesthetic, Rosso Corsa racing red and precision engineering lines, Bauhaus geometric color blocking, wind-tunnel aerodynamic stripes'
-            },
-            {
-                id: 'chinese',
-                name: '中系風格',
-                enName: 'CHINESE',
-                badge: '東方水墨 / 龍鱗 / 國潮',
-                accent: '#F59E0B',
-                desc: '東方狂草水墨筆觸、立體龍鱗紋理、青花瓷釉色韻味與新國潮金屬光澤。',
-                recommended: ['ink_brush', 'dragon_scales', 'titanium_burn', 'matte_metallic'],
-                promptKeywords: 'Chinese ink and Oriental heritage motorsport livery aesthetic, dynamic calligraphy ink brushstrokes, intricate metallic dragon scale textures, imperial gold and porcelain accents'
-            },
-            {
-                id: 'american',
-                name: '美系風格',
-                enName: 'AMERICAN',
-                badge: '美式肌肉 / 烈焰 / 普普撞色',
-                accent: '#F97316',
-                desc: '美式肌肉車經典烈焰圖騰、大膽普普撞色、星條解構幾何與美式直線加速賽視覺。',
-                recommended: ['american_flames', 'classic_stripes', 'chrome_mirror', 'neon_glow'],
-                promptKeywords: 'American muscle and bold pop motorsport livery aesthetic, aggressive hot-rod flame graphics, high-contrast pop-art color blocking, deconstructed stars and stripes racing motifs'
-            },
-            {
-                id: 'factory',
-                name: '廠隊競速',
-                enName: 'FACTORY PROTOTYPE',
-                badge: '純粹碳纖 / 風洞遙測數據',
-                accent: '#10B981',
-                desc: '大面積裸露鍛造碳纖維、蜂巢空力網格、高對比風洞遙測線條與原型賽車速度感。',
-                recommended: ['forged_carbon', 'honeycomb_aero', 'titanium_burn', 'geometric_camo'],
-                promptKeywords: 'MotoGP Factory Prototype carbon telemetry livery, exposed forged carbon fiber weave, honeycomb aerodynamic mesh, high-contrast wind tunnel telemetry grid lines, ultra-technical engineering aesthetic'
-            }
-        ];
+    // QR Modal
+    const qrModal = document.getElementById("qr-modal");
+    const qrUrl = window.location.href.startsWith("http") ? window.location.href : PUBLIC_SITE_URL;
+    const qrApiSrc = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&data=${encodeURIComponent(qrUrl)}`;
+    document.getElementById("share-url-text").textContent = qrUrl;
+    document.getElementById("qr-image").src = qrApiSrc;
+    document.getElementById("download-qr-btn").href = qrApiSrc;
 
-        // Group A: 文化與藝術圖騰
-        const CULTURAL_ELEMENTS = [
-            { id: 'ukiyoe', label: '浮世繪巨浪', en: 'Ukiyo-e Great Wave motifs' },
-            { id: 'ink_brush', label: '水墨筆觸', en: 'Dynamic Chinese calligraphy ink brushstrokes' },
-            { id: 'mecha', label: '機械裝甲', en: 'Mecha robotic armor panel lines' },
-            { id: 'dragon_scales', label: '龍鱗紋理', en: 'Intricate metallic dragon scale patterns' },
-            { id: 'geometric_camo', label: '幾何銳角迷彩', en: 'Sharp angular geometric splinter camouflage' },
-            { id: 'classic_stripes', label: '經典賽道拉花', en: 'Classic motorsport racing stripes' },
-            { id: 'american_flames', label: '美式火焰圖騰', en: 'Classic American hot-rod flame graphics' },
-            { id: 'renaissance', label: '文藝復興紋飾', en: 'Ornate Renaissance filigree and heraldic accents' }
-        ];
+    document.getElementById("open-qr-btn").addEventListener("click", () => {
+      qrModal.classList.remove("hidden");
+      qrModal.classList.add("flex");
+    });
+    const closeQr = () => {
+      qrModal.classList.add("hidden");
+      qrModal.classList.remove("flex");
+    };
+    document.getElementById("close-qr-modal").addEventListener("click", closeQr);
+    document.getElementById("close-qr-btn-bottom").addEventListener("click", closeQr);
+    qrModal.addEventListener("click", (e) => { if (e.target === qrModal) closeQr(); });
 
-        // Group B: 賽道與材質質感
-        const MATERIAL_ELEMENTS = [
-            { id: 'forged_carbon', label: '鍛造碳纖維', en: 'Exposed forged carbon fiber weave' },
-            { id: 'matte_metallic', label: '消光金屬漆', en: 'Satin matte metallic automotive paint' },
-            { id: 'chrome_mirror', label: '電鍍鏡面高光', en: 'Reflective chrome mirror highlights' },
-            { id: 'neon_glow', label: '霓虹夜光光條', en: 'Fluorescent neon night-race accent strips' },
-            { id: 'titanium_burn', label: '鈦合金燒色', en: 'Heat-treated titanium blue-gold exhaust gradient' },
-            { id: 'honeycomb_aero', label: '蜂巢空力網格', en: 'Hexagonal honeycomb aerodynamic mesh texture' }
-        ];
+    document.getElementById("copy-url-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(qrUrl);
+        showToast("已複製網站網址！", "success");
+      } catch (_) {
+        showToast("請手動選取複製網址", "warn");
+      }
+    });
 
-        // 應用程式狀態
-        const state = {
-            selectedStyleId: 'japanese',
-            selectedElementIds: new Set(['ukiyoe', 'mecha', 'forged_carbon', 'neon_glow']),
-            customTags: ['車號 #88'],
-            customNotes: '',
-            renderMode: 'both', // 'both' | 'bike' | 'helmet'
-            activeViewTab: 'overview', // 'overview' | 'bike' | 'helmet'
-            isGenerating: false,
-            cooldownRemaining: 0,
-            cooldownTimerId: null,
-            currentResult: null,
-            history: []
+    // =========================================================================
+    // 5. 後端代理 API 呼叫（含自動指數退避重試與詳細錯誤解析）
+    // =========================================================================
+    async function callBackendProxy(modelPath, payload, retries = 2) {
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        let response;
+        try {
+          response = await fetch(BACKEND_PROXY_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ modelPath, payload })
+          });
+        } catch (networkErr) {
+          throw new Error(`網路或跨域連線失敗 (${networkErr.message || "Failed to fetch"})，請確認 Cloudflare Worker 已部署且網路暢通。`);
+        }
+
+        const rawText = await response.text();
+        let parsed = null;
+        try { parsed = JSON.parse(rawText); } catch (_) {}
+
+        if (response.status === 429 && attempt < retries) {
+          const waitMs = 1800 * Math.pow(2, attempt);
+          await new Promise(r => setTimeout(r, waitMs));
+          continue;
+        }
+
+        if (!response.ok) {
+          const detail = parsed?.error?.message || parsed?.error || rawText.slice(0, 180);
+          throw new Error(`HTTP ${response.status}: ${detail}`);
+        }
+
+        return parsed;
+      }
+    }
+
+    // =========================================================================
+    // 6. 高解析度技術藍圖備援渲染引擎（當免費金鑰生圖額度受限時自動無縫接手）
+    // =========================================================================
+    function generateStudioFallbackRender(type, spec, styleObj, riderNum, customTags) {
+      const isBike = type === "bike";
+      const canvas = document.createElement("canvas");
+      canvas.width = isBike ? 1600 : 1200;
+      canvas.height = isBike ? 900 : 1200;
+      const ctx = canvas.getContext("2d");
+
+      const palette = (spec.palette && spec.palette.length >= 4)
+        ? spec.palette.map(p => p.hex)
+        : styleObj.defaultColors;
+      const [cBase, cPrimary, cAccent, cHighlight] = palette;
+
+      // Studio dark gradient backdrop
+      const bg = ctx.createRadialGradient(canvas.width * 0.5, canvas.height * 0.48, 60, canvas.width * 0.5, canvas.height * 0.5, canvas.width * 0.65);
+      bg.addColorStop(0, "#1C2133");
+      bg.addColorStop(0.65, "#0D1018");
+      bg.addColorStop(1, "#06070B");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Telemetry blueprint grid
+      ctx.strokeStyle = "rgba(255,255,255,0.045)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 48) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 48) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      // Dynamic aero speed slashes
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = cPrimary;
+      ctx.beginPath();
+      ctx.moveTo(canvas.width * 0.12, canvas.height * 0.78);
+      ctx.lineTo(canvas.width * 0.65, canvas.height * 0.22);
+      ctx.lineTo(canvas.width * 0.78, canvas.height * 0.22);
+      ctx.lineTo(canvas.width * 0.25, canvas.height * 0.78);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = cHighlight;
+      ctx.beginPath();
+      ctx.moveTo(canvas.width * 0.30, canvas.height * 0.82);
+      ctx.lineTo(canvas.width * 0.82, canvas.height * 0.26);
+      ctx.lineTo(canvas.width * 0.87, canvas.height * 0.26);
+      ctx.lineTo(canvas.width * 0.35, canvas.height * 0.82);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      if (isBike) {
+        // Stylized MotoGP Prototype Silhouette + Livery Panels
+        ctx.save();
+        ctx.translate(canvas.width * 0.5, canvas.height * 0.54);
+
+        // Ground shadow
+        const sh = ctx.createRadialGradient(0, 195, 20, 0, 195, 520);
+        sh.addColorStop(0, "rgba(0,0,0,0.85)");
+        sh.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sh;
+        ctx.fillRect(-550, 150, 1100, 90);
+
+        // Rear & Front Wheels
+        const drawWheel = (wx, wy, r) => {
+          ctx.beginPath(); ctx.arc(wx, wy, r, 0, Math.PI * 2);
+          ctx.fillStyle = "#111319"; ctx.fill();
+          ctx.lineWidth = 18; ctx.strokeStyle = "#1E222D"; ctx.stroke();
+          ctx.beginPath(); ctx.arc(wx, wy, r * 0.68, 0, Math.PI * 2);
+          ctx.lineWidth = 6; ctx.strokeStyle = cPrimary; ctx.stroke();
+          ctx.beginPath(); ctx.arc(wx, wy, r * 0.56, 0, Math.PI * 2);
+          ctx.lineWidth = 3; ctx.strokeStyle = cHighlight; ctx.stroke();
+        };
+        drawWheel(-360, 80, 128);
+        drawWheel(370, 80, 124);
+
+        // Swingarm & Front Fork
+        ctx.strokeStyle = "#2E3446";
+        ctx.lineWidth = 22;
+        ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(-360, 80); ctx.lineTo(-90, 40); ctx.stroke();
+        ctx.strokeStyle = cHighlight;
+        ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.moveTo(230, -145); ctx.lineTo(370, 80); ctx.stroke();
+
+        // Main Aero Fairing Body
+        ctx.beginPath();
+        ctx.moveTo(-430, -95);
+        ctx.lineTo(-220, -45);
+        ctx.lineTo(-70, -115);
+        ctx.lineTo(135, -135);
+        ctx.lineTo(295, -60);
+        ctx.lineTo(255, 75);
+        ctx.lineTo(-140, 85);
+        ctx.lineTo(-240, -10);
+        ctx.closePath();
+        ctx.fillStyle = cBase;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = cAccent;
+        ctx.stroke();
+
+        // Primary Fairing Livery Graphic
+        ctx.beginPath();
+        ctx.moveTo(-190, -35);
+        ctx.lineTo(120, -125);
+        ctx.lineTo(275, -52);
+        ctx.lineTo(180, 62);
+        ctx.lineTo(-125, 72);
+        ctx.closePath();
+        ctx.fillStyle = cPrimary;
+        ctx.fill();
+
+        // Aero Winglet
+        ctx.fillStyle = cHighlight;
+        ctx.beginPath();
+        ctx.moveTo(195, -55);
+        ctx.lineTo(315, -35);
+        ctx.lineTo(285, -12);
+        ctx.lineTo(185, -32);
+        ctx.closePath();
+        ctx.fill();
+
+        // Windscreen
+        ctx.fillStyle = "rgba(6, 182, 212, 0.35)";
+        ctx.beginPath();
+        ctx.moveTo(125, -135);
+        ctx.lineTo(210, -185);
+        ctx.lineTo(265, -100);
+        ctx.closePath();
+        ctx.fill();
+
+        // Rider Number Plate
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "italic 900 108px 'Chakra Petch', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`#${riderNum}`, 45, 22);
+
+        ctx.restore();
+      } else {
+        // Stylized Racing Helmet Livery Render
+        ctx.save();
+        ctx.translate(canvas.width * 0.5, canvas.height * 0.52);
+
+        // Helmet Shell
+        ctx.beginPath();
+        ctx.arc(-20, -20, 310, Math.PI * 0.85, Math.PI * 2.18);
+        ctx.lineTo(295, 195);
+        ctx.quadraticCurveTo(80, 265, -245, 210);
+        ctx.closePath();
+        ctx.fillStyle = cBase;
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = cAccent;
+        ctx.stroke();
+
+        // Dynamic Racing Stripes on Shell
+        ctx.beginPath();
+        ctx.moveTo(-290, -60);
+        ctx.quadraticCurveTo(-40, -260, 230, -140);
+        ctx.lineTo(190, -40);
+        ctx.quadraticCurveTo(-40, -145, -275, 25);
+        ctx.closePath();
+        ctx.fillStyle = cPrimary;
+        ctx.fill();
+
+        // Visor
+        const visorGrad = ctx.createLinearGradient(-40, -90, 295, 70);
+        visorGrad.addColorStop(0, "#090D16");
+        visorGrad.addColorStop(0.5, cHighlight);
+        visorGrad.addColorStop(1, "#06B6D4");
+        ctx.beginPath();
+        ctx.moveTo(15, -85);
+        ctx.lineTo(285, -45);
+        ctx.lineTo(288, 72);
+        ctx.lineTo(25, 65);
+        ctx.quadraticCurveTo(-15, -10, 15, -85);
+        ctx.closePath();
+        ctx.fillStyle = visorGrad;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+
+        // Aero Rear Spoiler
+        ctx.fillStyle = cHighlight;
+        ctx.beginPath();
+        ctx.moveTo(-285, -120);
+        ctx.lineTo(-370, -145);
+        ctx.lineTo(-330, -35);
+        ctx.lineTo(-270, -45);
+        ctx.closePath();
+        ctx.fill();
+
+        // Helmet Number Badge
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "italic 900 92px 'Chakra Petch', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`#${riderNum}`, -110, 145);
+
+        ctx.restore();
+      }
+
+      // Studio Header & Telemetry Watermark
+      ctx.fillStyle = "#F8FAFC";
+      ctx.font = "700 28px 'Chakra Petch', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`AERO-LAB // ${spec.codeName || "GP26-CUSTOM"}`, 48, 58);
+
+      ctx.fillStyle = cHighlight;
+      ctx.font = "600 20px 'Noto Sans TC', sans-serif";
+      ctx.fillText(`${spec.title || styleObj.name}  |  #${riderNum}`, 48, 92);
+
+      if (customTags.length > 0) {
+        ctx.fillStyle = "rgba(248,250,252,0.7)";
+        ctx.font = "500 18px 'Noto Sans TC', sans-serif";
+        ctx.fillText(`CUSTOM ELEMENTS: ${customTags.map(t => "#" + t).join("  ")}`, 48, canvas.height - 42);
+      }
+
+      // Color Swatch Strip Bottom Right
+      palette.slice(0, 4).forEach((hex, i) => {
+        const bx = canvas.width - 240 + i * 48;
+        const by = canvas.height - 64;
+        ctx.fillStyle = hex;
+        ctx.fillRect(bx, by, 38, 24);
+        ctx.strokeStyle = "rgba(255,255,255,0.4)";
+        ctx.strokeRect(bx, by, 38, 24);
+      });
+
+      return canvas.toDataURL("image/png");
+    }
+
+    async function tryGenerateAIImage(prompt, aspectRatio) {
+      // 1st & 2nd Choice: Imagen 4.0 & Imagen 3.0
+      const imagenModels = [
+        "models/imagen-4.0-generate-001:predict",
+        "models/imagen-3.0-generate-002:predict"
+      ];
+      for (const model of imagenModels) {
+        try {
+          const res = await callBackendProxy(model, {
+            instances: [{ prompt }],
+            parameters: { sampleCount: 1, aspectRatio }
+          }, 1);
+          const b64 = res?.predictions?.[0]?.bytesBase64Encoded;
+          if (b64) return { url: `data:image/png;base64,${b64}`, source: "AI STUDIO RENDER" };
+        } catch (_) {}
+      }
+
+      // 3rd & 4th Choice: Gemini Native Image Generation
+      const geminiImgModels = [
+        "models/gemini-2.5-flash-image:generateContent",
+        "models/gemini-2.0-flash-exp-image-generation:generateContent"
+      ];
+      for (const model of geminiImgModels) {
+        try {
+          const res = await callBackendProxy(model, {
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseModalities: ["IMAGE"] }
+          }, 1);
+          const parts = res?.candidates?.[0]?.content?.parts || [];
+          const imgPart = parts.find(p => p.inlineData?.data);
+          if (imgPart) {
+            const mime = imgPart.inlineData.mimeType || "image/png";
+            return { url: `data:${mime};base64,${imgPart.inlineData.data}`, source: "GEMINI IMAGE RENDER" };
+          }
+        } catch (_) {}
+      }
+
+      return null;
+    }
+
+    // =========================================================================
+    // 7. 主生成流程
+    // =========================================================================
+    generateBtn.addEventListener("click", async () => {
+      if (state.isGenerating || state.cooldownRemaining > 0) return;
+
+      const styleObj = STYLES.find(s => s.id === state.styleId) || STYLES[0];
+      const chosenLabels = Array.from(state.selectedElements);
+      const customTags = [...state.customTags];
+      const riderNum = sanitizeText(document.getElementById("rider-number").value || "88", 3) || "88";
+      const colorPref = sanitizeText(document.getElementById("color-preference").value, 40);
+      const notes = sanitizeText(document.getElementById("custom-notes").value, 200);
+
+      if (chosenLabels.length === 0 && customTags.length === 0 && !notes) {
+        showToast("請至少選擇一項彩繪元素或輸入自訂元素！", "warn");
+        return;
+      }
+
+      state.isGenerating = true;
+      generateBtn.disabled = true;
+
+      const loadingOverlay = document.getElementById("loading-overlay");
+      const loadingStage = document.getElementById("loading-stage");
+      const loadingSub = document.getElementById("loading-sub");
+      const errorBox = document.getElementById("error-box");
+
+      errorBox.classList.add("hidden");
+      loadingOverlay.classList.remove("hidden");
+      loadingStage.textContent = "步驟 1/2：正在演算專屬塗裝美學與色票規格...";
+      loadingSub.textContent = "QUERYING GEMINI-3.5-FLASH-LITE VIA SECURE PROXY";
+
+      try {
+        const specPrompt = `你是頂級 MotoGP 賽車塗裝總監。請根據以下使用者需求，設計一套完整且極具視覺張力的 MotoGP 原型賽車車身與選手安全帽彩繪方案，並以純 JSON 格式回覆（不要加 markdown 標記）：
+- 主要風格：${styleObj.name} (${styleObj.en})
+- 選擇元素：${chosenLabels.join("、") || "無"}
+- 使用者自訂元素（最高優先權，必須融入設計）：${customTags.join("、") || "無"}
+- 賽車編號：#${riderNum}
+- 指定主配色：${colorPref || "依風格自動最佳化"}
+- 補充細節描述：${notes || "無"}
+
+請嚴格回傳以下 JSON 結構：
+{
+  "title": "繁體中文塗裝作品名稱（12字內）",
+  "codeName": "英文代號（如 GP26-KAZE-88）",
+  "concept": "繁體中文整體設計理念與視覺美學解析（約80-110字）",
+  "bikeDetail": "繁體中文車身整流罩與定風翼塗裝配置說明（約50字）",
+  "helmetDetail": "繁體中文安全帽帽殼與鏡片塗裝配置說明（約50字）",
+  "palette": [
+    {"name": "主色名稱", "hex": "#HEXCODE"},
+    {"name": "副色名稱", "hex": "#HEXCODE"},
+    {"name": "點綴色名稱", "hex": "#HEXCODE"},
+    {"name": "碳纖維/金屬色", "hex": "#HEXCODE"}
+  ],
+  "bikePromptEn": "Detailed studio product photography prompt in English for a full side-three-quarter view of a MotoGP prototype racing motorcycle with this exact custom livery, racing number #${riderNum}, aerodynamic carbon winglets, dark obsidian wind-tunnel studio lighting, 8k photorealistic",
+  "helmetPromptEn": "Detailed studio product photography prompt in English for a full-face carbon fiber MotoGP racing helmet matching this exact custom livery, racing number #${riderNum}, iridium visor, aerodynamic rear spoiler, dark obsidian studio lighting, 8k photorealistic"
+}`;
+
+        const specRes = await callBackendProxy("models/gemini-3.5-flash-lite:generateContent", {
+          contents: [{ parts: [{ text: specPrompt }] }],
+          generationConfig: {
+            temperature: 0.85,
+            responseMimeType: "application/json"
+          }
+        });
+
+        const rawJsonText = specRes?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const cleanedJson = rawJsonText.replace(/```json|```/g, "").trim();
+        const spec = JSON.parse(cleanedJson);
+
+        loadingStage.textContent = "步驟 2/2：正在同步渲染賽車車身與同套安全帽概念圖...";
+        loadingSub.textContent = "DUAL-VIEW RENDERING PIPELINE ACTIVE";
+
+        const allElementsEn = [
+          ...chosenLabels.map(l => {
+            const found = [...MOTIF_ELEMENTS, ...MATERIAL_ELEMENTS].find(x => x.label === l);
+            return found ? found.en : l;
+          }),
+          ...customTags
+        ].join(", ");
+
+        const fallbackBikePrompt = `Studio side-three-quarter view of a MotoGP prototype racing motorcycle, ${styleObj.promptEn}, featuring ${allElementsEn}, racing number #${riderNum}, ${colorPref}, carbon fiber aerodynamic winglets, dramatic dark studio lighting, photorealistic 8k`;
+        const fallbackHelmetPrompt = `Studio three-quarter view of a MotoGP full-face carbon fiber racing helmet, ${styleObj.promptEn}, featuring ${allElementsEn}, racing number #${riderNum}, ${colorPref}, tinted aerodynamic visor, dramatic dark studio lighting, photorealistic 8k`;
+
+        const [bikeAI, helmetAI] = await Promise.all([
+          tryGenerateAIImage(spec.bikePromptEn || fallbackBikePrompt, "16:9"),
+          tryGenerateAIImage(spec.helmetPromptEn || fallbackHelmetPrompt, "1:1")
+        ]);
+
+        const bikeFinalUrl = bikeAI?.url || generateStudioFallbackRender("bike", spec, styleObj, riderNum, customTags);
+        const helmetFinalUrl = helmetAI?.url || generateStudioFallbackRender("helmet", spec, styleObj, riderNum, customTags);
+
+        const resultObj = {
+          id: Date.now(),
+          styleName: styleObj.name,
+          riderNum,
+          spec,
+          bikeUrl: bikeFinalUrl,
+          bikeSource: bikeAI?.source || "STUDIO BLUEPRINT",
+          helmetUrl: helmetFinalUrl,
+          helmetSource: helmetAI?.source || "STUDIO BLUEPRINT"
         };
 
-        // =========================================================================
-        // 2. DOM 元素參照與初始化
-        // =========================================================================
-        const styleCardsGrid = document.getElementById('style-cards-grid');
-        const culturalElementsGrid = document.getElementById('cultural-elements-grid');
-        const materialElementsGrid = document.getElementById('material-elements-grid');
-        const customTagsContainer = document.getElementById('custom-tags-container');
-        const customTagInput = document.getElementById('custom-tag-input');
-        const customNotesInput = document.getElementById('custom-notes-input');
-        const selectedStyleBadge = document.getElementById('selected-style-badge');
-        const elementCountBadge = document.getElementById('element-count-badge');
-        const customTagLimitHint = document.getElementById('custom-tag-limit-hint');
-        const notesCharCount = document.getElementById('notes-char-count');
+        state.currentResult = resultObj;
+        state.history.unshift(resultObj);
+        state.history = state.history.slice(0, 6);
+        try {
+          localStorage.setItem("motogp_livery_history_v2", JSON.stringify(state.history));
+        } catch (_) {}
 
-        function initApp() {
-            updateConnectionPill();
-            renderStyleCards();
-            renderElementChips();
-            renderCustomTags();
-            updateCounters();
-            bindEvents();
-            lucide.createIcons();
+        renderResult(resultObj);
+        renderHistory();
+        showToast("專屬車身與安全帽彩繪生成完成！", "success");
+
+        // Start 8s cooldown
+        startCooldown(8);
+      } catch (err) {
+        console.error("Generation error:", err);
+        document.getElementById("empty-state").classList.remove("hidden");
+        document.getElementById("result-gallery").classList.add("hidden");
+        errorBox.textContent = `生成過程發生異常：${err.message}`;
+        errorBox.classList.remove("hidden");
+        showToast("生成失敗，請查看畫面上方錯誤提示", "error");
+        generateBtn.disabled = false;
+      } finally {
+        state.isGenerating = false;
+        loadingOverlay.classList.add("hidden");
+      }
+    });
+
+    function startCooldown(seconds) {
+      state.cooldownRemaining = seconds;
+      generateBtn.disabled = true;
+      const timer = setInterval(() => {
+        state.cooldownRemaining--;
+        if (state.cooldownRemaining <= 0) {
+          clearInterval(timer);
+          generateBtn.disabled = false;
+          generateBtnText.textContent = "生成專屬車身與安全帽彩繪";
+        } else {
+          generateBtnText.textContent = `冷卻保護中 (${state.cooldownRemaining}s)...`;
         }
-
-        function updateConnectionPill() {
-            const pill = document.getElementById('security-status-pill');
-            if (BACKEND_PROXY_URL && BACKEND_PROXY_URL.trim() !== "") {
-                pill.innerHTML = `
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>安全連線：後端代理已啟用（無需金鑰）</span>
-                `;
-            } else {
-                pill.innerHTML = `
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>安全連線：無需金鑰即可使用</span>
-                `;
-            }
-        }
-
-        // =========================================================================
-        // 3. UI 渲染函式
-        // =========================================================================
-        function renderStyleCards() {
-            styleCardsGrid.innerHTML = PRIMARY_STYLES.map(style => {
-                const isSelected = style.id === state.selectedStyleId;
-                return `
-                    <button type="button" data-style-id="${style.id}" 
-                        class="style-card text-left p-3.5 rounded-xl border transition-all relative overflow-hidden group cursor-pointer ${
-                            isSelected 
-                            ? 'bg-panelHover border-racingRed shadow-lg shadow-racingRed/15' 
-                            : 'bg-obsidian/65 border-white/10 hover:border-white/25 hover:bg-panelHover/60'
-                        }">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-sm text-white flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${style.accent}"></span>
-                                ${style.name}
-                            </span>
-                            <span class="font-mono text-[10px] tracking-wider text-slate-400 uppercase">${style.enName}</span>
-                        </div>
-                        <div class="text-[11px] font-medium text-champGold/95 mb-1.5">${style.badge}</div>
-                        <p class="text-[11px] text-slate-400 leading-snug line-clamp-2">${style.desc}</p>
-                        ${isSelected ? '<div class="absolute top-0 right-0 w-0 h-0 border-t-[20px] border-t-racingRed border-l-[20px] border-l-transparent"></div>' : ''}
-                    </button>
-                `;
-            }).join('');
-
-            document.querySelectorAll('.style-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const id = card.getAttribute('data-style-id');
-                    state.selectedStyleId = id;
-                    const styleObj = PRIMARY_STYLES.find(s => s.id === id);
-                    selectedStyleBadge.textContent = styleObj.name;
-                    renderStyleCards();
-                    renderElementChips();
-                    showToast(`已切換主風格為「${styleObj.name}」，已標記推薦元素`, 'info');
-                });
-            });
-        }
-
-        function renderElementChips() {
-            const currentStyle = PRIMARY_STYLES.find(s => s.id === state.selectedStyleId);
-            const recommendedSet = new Set(currentStyle ? currentStyle.recommended : []);
-
-            const createChipHTML = (item) => {
-                const isSelected = state.selectedElementIds.has(item.id);
-                const isRecommended = recommendedSet.has(item.id);
-                return `
-                    <button type="button" data-element-id="${item.id}"
-                        class="element-chip px-3 py-1.5 rounded-xl text-xs font-medium border transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 ${
-                            isSelected
-                            ? 'bg-racingRed/20 border-racingRed text-white shadow-sm shadow-racingRed/20'
-                            : 'bg-obsidian/75 border-white/10 text-slate-300 hover:border-white/30 hover:text-white'
-                        }">
-                        ${isRecommended ? `<span class="w-1.5 h-1.5 rounded-full bg-champGold" title="風格推薦元素"></span>` : ''}
-                        <span>${item.label}</span>
-                        ${isSelected ? `<i data-lucide="check" class="w-3.5 h-3.5 text-champGold"></i>` : ''}
-                    </button>
-                `;
-            };
-
-            culturalElementsGrid.innerHTML = CULTURAL_ELEMENTS.map(createChipHTML).join('');
-            materialElementsGrid.innerHTML = MATERIAL_ELEMENTS.map(createChipHTML).join('');
-            lucide.createIcons();
-
-            document.querySelectorAll('.element-chip').forEach(chip => {
-                chip.addEventListener('click', () => {
-                    const elId = chip.getAttribute('data-element-id');
-                    if (state.selectedElementIds.has(elId)) {
-                        state.selectedElementIds.delete(elId);
-                    } else {
-                        state.selectedElementIds.add(elId);
-                    }
-                    renderElementChips();
-                    updateCounters();
-                });
-            });
-        }
-
-        function renderCustomTags() {
-            customTagLimitHint.textContent = `${state.customTags.length} / ${MAX_CUSTOM_TAGS} 組標籤`;
-
-            if (state.customTags.length === 0) {
-                customTagsContainer.innerHTML = `<span class="text-[11px] text-slate-500 italic">尚未新增自訂標籤，可在上方輸入框添加任何專屬圖騰或車號...</span>`;
-                return;
-            }
-
-            customTagsContainer.innerHTML = state.customTags.map((tag, index) => `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-champGold/20 border border-champGold/40 text-champGold text-xs font-semibold">
-                    <span>#${escapeHTML(tag)}</span>
-                    <button type="button" data-remove-tag="${index}" class="hover:text-white transition cursor-pointer" title="移除此元素">
-                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                    </button>
-                </span>
-            `).join('');
-            lucide.createIcons();
-
-            document.querySelectorAll('[data-remove-tag]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const idx = parseInt(btn.getAttribute('data-remove-tag'), 10);
-                    state.customTags.splice(idx, 1);
-                    renderCustomTags();
-                    updateCounters();
-                });
-            });
-        }
-
-        function updateCounters() {
-            const total = state.selectedElementIds.size + state.customTags.length;
-            elementCountBadge.textContent = `已選 ${total} 項`;
-        }
-
-        function updateViewLayout() {
-            const bikeCard = document.getElementById('bike-render-card');
-            const helmetCard = document.getElementById('helmet-render-card');
-
-            document.querySelectorAll('.view-tab-btn').forEach(btn => {
-                const tab = btn.getAttribute('data-view-tab');
-                if (tab === state.activeViewTab) {
-                    btn.classList.add('bg-racingRed', 'text-white');
-                    btn.classList.remove('text-slate-400');
-                } else {
-                    btn.classList.remove('bg-racingRed', 'text-white');
-                    btn.classList.add('text-slate-400');
-                }
-            });
-
-            if (state.activeViewTab === 'overview') {
-                bikeCard.classList.remove('hidden', 'md:col-span-12');
-                bikeCard.classList.add('md:col-span-7');
-                helmetCard.classList.remove('hidden', 'md:col-span-12');
-                helmetCard.classList.add('md:col-span-5');
-            } else if (state.activeViewTab === 'bike') {
-                bikeCard.classList.remove('hidden', 'md:col-span-7');
-                bikeCard.classList.add('md:col-span-12');
-                helmetCard.classList.add('hidden');
-            } else if (state.activeViewTab === 'helmet') {
-                helmetCard.classList.remove('hidden', 'md:col-span-5');
-                helmetCard.classList.add('md:col-span-12');
-                bikeCard.classList.add('hidden');
-            }
-        }
-
-        // =========================================================================
-        // 4. 事件綁定與輸入淨化 (Input Sanitization)
-        // =========================================================================
-        function sanitizeUserText(rawStr, maxLen) {
-            // 移除潛在 HTML 控制字元與多餘空白，並限制長度
-            return String(rawStr || '')
-                .replace(/[<>]/g, '')
-                .replace(/\s+/g, ' ')
-                .trim()
-                .slice(0, maxLen);
-        }
-
-        function bindEvents() {
-            const handleAddCustomTag = () => {
-                if (state.customTags.length >= MAX_CUSTOM_TAGS) {
-                    showToast(`自訂元素已達上限（最多 ${MAX_CUSTOM_TAGS} 組）`, 'error');
-                    return;
-                }
-                const raw = customTagInput.value;
-                const items = raw.split(/[、,，]+/)
-                    .map(s => sanitizeUserText(s, MAX_TAG_LENGTH))
-                    .filter(Boolean);
-
-                if (items.length === 0) return;
-
-                let addedCount = 0;
-                for (const item of items) {
-                    if (state.customTags.length >= MAX_CUSTOM_TAGS) break;
-                    if (!state.customTags.includes(item)) {
-                        state.customTags.push(item);
-                        addedCount++;
-                    }
-                }
-                customTagInput.value = '';
-                renderCustomTags();
-                updateCounters();
-                if (addedCount > 0) {
-                    showToast(`已加入 ${addedCount} 項自訂彩繪元素`, 'success');
-                }
-            };
-
-            document.getElementById('add-custom-tag-btn').addEventListener('click', handleAddCustomTag);
-            customTagInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handleAddCustomTag();
-                }
-            });
-
-            document.getElementById('toggle-custom-btn').addEventListener('click', () => {
-                customTagInput.focus();
-                customTagInput.classList.add('ring-2', 'ring-champGold');
-                setTimeout(() => customTagInput.classList.remove('ring-2', 'ring-champGold'), 1000);
-            });
-
-            customNotesInput.addEventListener('input', (e) => {
-                const cleaned = e.target.value.slice(0, MAX_NOTES_LENGTH);
-                state.customNotes = cleaned;
-                notesCharCount.textContent = `${cleaned.length} / ${MAX_NOTES_LENGTH}`;
-            });
-
-            document.querySelectorAll('.render-mode-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.renderMode = btn.getAttribute('data-render-mode');
-                    document.querySelectorAll('.render-mode-btn').forEach(b => {
-                        b.classList.remove('bg-white/15', 'text-white', 'shadow');
-                        b.classList.add('text-slate-400');
-                    });
-                    btn.classList.add('bg-white/15', 'text-white', 'shadow');
-                    btn.classList.remove('text-slate-400');
-                });
-            });
-
-            document.querySelectorAll('.view-tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.activeViewTab = btn.getAttribute('data-view-tab');
-                    updateViewLayout();
-                });
-            });
-
-            document.getElementById('btn-random').addEventListener('click', () => {
-                const randomStyle = PRIMARY_STYLES[Math.floor(Math.random() * PRIMARY_STYLES.length)];
-                state.selectedStyleId = randomStyle.id;
-                selectedStyleBadge.textContent = randomStyle.name;
-
-                state.selectedElementIds.clear();
-                randomStyle.recommended.slice(0, 2).forEach(id => state.selectedElementIds.add(id));
-                const allEls = [...CULTURAL_ELEMENTS, ...MATERIAL_ELEMENTS];
-                const randomExtra = allEls[Math.floor(Math.random() * allEls.length)];
-                state.selectedElementIds.add(randomExtra.id);
-
-                const sampleCustoms = [
-                    ['櫻花飛舞', '車號 #27'],
-                    ['電鍍金邊框', '猛虎圖騰'],
-                    ['螢光青賽道線', '車號 #93'],
-                    ['星空漸層', '獵鷹之眼'],
-                    ['紅白方格旗', '編號 #46']
-                ];
-                state.customTags = [...sampleCustoms[Math.floor(Math.random() * sampleCustoms.length)]];
-
-                renderStyleCards();
-                renderElementChips();
-                renderCustomTags();
-                updateCounters();
-                showToast(`已載入「${randomStyle.name}」隨機靈感配置！`, 'info');
-            });
-
-            document.getElementById('btn-reset').addEventListener('click', () => {
-                state.selectedStyleId = 'japanese';
-                state.selectedElementIds = new Set(['ukiyoe', 'mecha', 'forged_carbon', 'neon_glow']);
-                state.customTags = [];
-                state.customNotes = '';
-                customNotesInput.value = '';
-                notesCharCount.textContent = `0 / ${MAX_NOTES_LENGTH}`;
-                selectedStyleBadge.textContent = '日系風格';
-                renderStyleCards();
-                renderElementChips();
-                renderCustomTags();
-                updateCounters();
-                showToast('已重設所有塗裝設計參數', 'info');
-            });
-
-            document.getElementById('btn-download-bike').addEventListener('click', () => {
-                if (state.currentResult?.bikeImage) {
-                    downloadBase64Image(state.currentResult.bikeImage, `MotoGP-Bike-Livery-${Date.now()}.png`);
-                }
-            });
-            document.getElementById('btn-download-helmet').addEventListener('click', () => {
-                if (state.currentResult?.helmetImage) {
-                    downloadBase64Image(state.currentResult.helmetImage, `MotoGP-Helmet-Livery-${Date.now()}.png`);
-                }
-            });
-
-            document.getElementById('generate-btn').addEventListener('click', handleGenerateLivery);
-        }
-
-        // =========================================================================
-        // 5. 雙模式安全 API 呼叫層 (Backend Proxy vs. Runtime Preview)
-        // =========================================================================
-        async function fetchWithBackoff(url, options, maxRetries = 4) {
-            let delay = 1000;
-            for (let attempt = 0; attempt <= maxRetries; attempt++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (!response.ok) {
-                        throw new Error(`HTTP 狀態碼 ${response.status}`);
-                    }
-                    return await response.json();
-                } catch (err) {
-                    if (attempt === maxRetries) throw err;
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    delay *= 2;
-                }
-            }
-        }
-
-        // 統一圖像生成介面：自動分流至後端代理或內建預覽環境
-        async function requestLiveryRender({ task, styleObj, selectedLabels, customTags, notes, imagePrompt, aspectRatio }) {
-            // 模式 A：已設定後端代理網址（正式部署模式，前端零金鑰）
-            if (BACKEND_PROXY_URL && BACKEND_PROXY_URL.trim() !== "") {
-                const proxyPayload = {
-                    task,
-                    style: styleObj.name,
-                    elements: selectedLabels,
-                    customTags,
-                    notes,
-                    imagePrompt,
-                    aspectRatio
-                };
-                const resData = await fetchWithBackoff(BACKEND_PROXY_URL.trim(), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(proxyPayload)
-                });
-                if (!resData || !resData.imageUrl) {
-                    throw new Error('後端代理未回傳有效圖像網址');
-                }
-                return resData.imageUrl;
-            }
-
-            // 模式 B：Canvas 預覽環境直連模式（使用執行環境注入的空字串金鑰）
-            const apiKey = "";
-            // 優先使用 imagen-3.0-generate-002，若環境限制則自動降級至 gemini-2.5-flash-image
-            try {
-                const imagenUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
-                const imagenPayload = {
-                    instances: [{ prompt: imagePrompt }],
-                    parameters: { sampleCount: 1, aspectRatio: aspectRatio }
-                };
-                const result = await fetchWithBackoff(imagenUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(imagenPayload)
-                }, 2);
-
-                const b64 = result?.predictions?.[0]?.bytesBase64Encoded;
-                if (b64) {
-                    return `data:image/png;base64,${b64}`;
-                }
-                throw new Error('Imagen 回傳結構不符，切換備援模型');
-            } catch (_fallbackErr) {
-                const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${apiKey}`;
-                const fallbackPayload = {
-                    contents: [{ role: 'user', parts: [{ text: imagePrompt }] }],
-                    generationConfig: {
-                        responseModalities: ['IMAGE'],
-                        imageConfig: { aspectRatio: aspectRatio }
-                    }
-                };
-                const result = await fetchWithBackoff(fallbackUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(fallbackPayload)
-                });
-                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-                if (!part || !part.inlineData?.data) {
-                    throw new Error('圖像生成失敗，請稍後再試');
-                }
-                const mimeType = part.inlineData.mimeType || 'image/png';
-                return `data:${mimeType};base64,${part.inlineData.data}`;
-            }
-        }
-
-        // 統一設計規格書生成介面
-        async function requestDesignBrief({ styleObj, selectedLabels, customTags, notes }) {
-            // 模式 A：後端代理模式
-            if (BACKEND_PROXY_URL && BACKEND_PROXY_URL.trim() !== "") {
-                const proxyPayload = {
-                    task: 'design_brief',
-                    style: styleObj.name,
-                    elements: selectedLabels,
-                    customTags,
-                    notes,
-                    imagePrompt: ''
-                };
-                const resData = await fetchWithBackoff(BACKEND_PROXY_URL.trim(), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(proxyPayload)
-                });
-                if (!resData || !resData.brief) {
-                    throw new Error('後端代理未回傳設計規格書');
-                }
-                return resData.brief;
-            }
-
-            // 模式 B：Canvas 預覽環境直連模式（gemini-2.5-flash）
-            const apiKey = "";
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-            const systemPrompt = `你是一位頂級 MotoGP 廠隊首席塗裝設計師與空氣力學美學策展人。請用專業、精煉且具設計感的「繁體中文」撰寫塗裝設計理念解析。`;
-            const userPrompt = `請針對以下 MotoGP 賽車車身與同套選手安全帽彩繪設計，輸出結構化的 JSON 設計規格書：
-- 主要風格：${styleObj.name} (${styleObj.badge})
-- 選定元素：${selectedLabels.join('、') || '經典競速元素'}
-- 專屬自訂元素：${customTags.join('、') || '無'}
-- 額外設計備註：${notes || '無'}
-
-請輸出 JSON 物件包含：
-1. designTitle：為這套塗裝命名一個極具張力的專案代號與中文名稱（例如：「PROJECT KITSUNE // 緋紅機甲浪潮」）。
-2. aeroHarmony：解析這些視覺元素如何與 MotoGP 整流罩定風翼 (Winglets)、油箱線條以及安全帽空氣力學鴨尾 (Aero Spoiler) 完美結合（約 80-110 字）。
-3. helmetSynergy：解析安全帽與車身彩繪在視覺重心與色彩呼應上的巧思（約 50-70 字）。
-4. colorPalette：建議 4 個最適合此塗裝的色票陣列，每個物件包含 hex（例如 "#E10600"）與 name（例如 "競速烈焰紅"）。`;
-
-            const payload = {
-                contents: [{ parts: [{ text: userPrompt }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            designTitle: { type: "STRING" },
-                            aeroHarmony: { type: "STRING" },
-                            helmetSynergy: { type: "STRING" },
-                            colorPalette: {
-                                type: "ARRAY",
-                                items: {
-                                    type: "OBJECT",
-                                    properties: {
-                                        hex: { type: "STRING" },
-                                        name: { type: "STRING" }
-                                    },
-                                    required: ["hex", "name"]
-                                }
-                            }
-                        },
-                        required: ["designTitle", "aeroHarmony", "helmetSynergy", "colorPalette"]
-                    }
-                }
-            };
-
-            const result = await fetchWithBackoff(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-
-            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (!text) throw new Error('無法取得設計解析文本');
-            return JSON.parse(text);
-        }
-
-        // =========================================================================
-        // 6. 冷卻計時器與主生成控制流程
-        // =========================================================================
-        function startCooldownTimer() {
-            state.cooldownRemaining = COOLDOWN_SECONDS;
-            updateGenerateButtonState();
-
-            if (state.cooldownTimerId) clearInterval(state.cooldownTimerId);
-            state.cooldownTimerId = setInterval(() => {
-                state.cooldownRemaining--;
-                if (state.cooldownRemaining <= 0) {
-                    state.cooldownRemaining = 0;
-                    clearInterval(state.cooldownTimerId);
-                    state.cooldownTimerId = null;
-                }
-                updateGenerateButtonState();
-            }, 1000);
-        }
-
-        function updateGenerateButtonState() {
-            const btn = document.getElementById('generate-btn');
-            const btnText = document.getElementById('generate-btn-text');
-
-            if (state.isGenerating) {
-                btn.disabled = true;
-                btn.classList.add('opacity-60', 'cursor-not-allowed');
-                btnText.textContent = '正在運算空氣力學彩繪...';
-            } else if (state.cooldownRemaining > 0) {
-                btn.disabled = true;
-                btn.classList.add('opacity-60', 'cursor-not-allowed');
-                btnText.textContent = `冷卻保護中 (${state.cooldownRemaining}s 後可再次生成)`;
-            } else {
-                btn.disabled = false;
-                btn.classList.remove('opacity-60', 'cursor-not-allowed');
-                btnText.textContent = '生成專屬車身與安全帽彩繪';
-            }
-        }
-
-        async function handleGenerateLivery() {
-            if (state.isGenerating || state.cooldownRemaining > 0) return;
-
-            const styleObj = PRIMARY_STYLES.find(s => s.id === state.selectedStyleId);
-            const allElementsMap = new Map([...CULTURAL_ELEMENTS, ...MATERIAL_ELEMENTS].map(e => [e.id, e]));
-            
-            const selectedLabels = [];
-            const selectedEnKeywords = [];
-            state.selectedElementIds.forEach(id => {
-                const el = allElementsMap.get(id);
-                if (el) {
-                    selectedLabels.push(el.label);
-                    selectedEnKeywords.push(el.en);
-                }
-            });
-
-            const cleanNotes = sanitizeUserText(state.customNotes, MAX_NOTES_LENGTH);
-
-            if (selectedLabels.length === 0 && state.customTags.length === 0 && !cleanNotes) {
-                showToast('請至少選擇一項彩繪元素，或在「其他」欄位輸入自訂細節！', 'error');
-                return;
-            }
-
-            state.isGenerating = true;
-            updateGenerateButtonState();
-
-            const loadingOverlay = document.getElementById('loading-overlay');
-            const showcaseCard = document.getElementById('showcase-card');
-            const progressBar = document.getElementById('telemetry-progress-bar');
-            const percentText = document.getElementById('telemetry-percent');
-            const statusTitle = document.getElementById('loading-status-title');
-
-            loadingOverlay.classList.remove('hidden');
-            showcaseCard.classList.add('generating-glow');
-
-            let progress = 15;
-            progressBar.style.width = `${progress}%`;
-            percentText.textContent = `${progress}%`;
-            statusTitle.textContent = '正在進行空氣力學曲面貼圖運算...';
-
-            const progressTimer = setInterval(() => {
-                if (progress < 88) {
-                    progress += Math.floor(Math.random() * 8) + 3;
-                    if (progress > 88) progress = 88;
-                    progressBar.style.width = `${progress}%`;
-                    percentText.textContent = `${progress}%`;
-                    if (progress > 55) {
-                        statusTitle.textContent = '正在渲染安全帽曲面反射與撰寫設計規格書...';
-                    }
-                }
-            }, 900);
-
-            try {
-                const customDescription = [
-                    ...state.customTags,
-                    cleanNotes
-                ].filter(Boolean).join(', ');
-
-                const sharedArtDirection = `
-                    Primary Design Direction: ${styleObj.promptKeywords}.
-                    Key Visual Elements & Textures: ${selectedEnKeywords.join(', ')}.
-                    ${customDescription ? `Custom Bespoke Motifs & Details: ${customDescription}.` : ''}
-                    Lighting & Photography: Dramatic dark motorsport design studio, carbon fiber floor, rim lighting highlighting aerodynamic curves, photorealistic automotive concept render, ultra-detailed 8k, clean commercial livery aesthetics.
-                `.replace(/\s+/g, ' ').trim();
-
-                const bikePrompt = `Side three-quarter profile studio shot of a modern MotoGP 1000cc prototype racing motorcycle with full carbon aerodynamic fairings, front downwash winglets, underbelly spoiler, and racing slick tires. Custom bespoke livery wrap featuring: ${sharedArtDirection}`;
-
-                const helmetPrompt = `Studio product photography of a modern FIM-homologated full-face MotoGP racing helmet with an elongated rear aerodynamic spoiler and tinted iridium visor, resting on a dark carbon stand. Matching bespoke livery graphics synchronized with the motorcycle: ${sharedArtDirection}`;
-
-                const shouldGenBike = state.renderMode === 'both' || state.renderMode === 'bike';
-                const shouldGenHelmet = state.renderMode === 'both' || state.renderMode === 'helmet';
-
-                const tasks = [
-                    shouldGenBike ? requestLiveryRender({
-                        task: 'render_bike',
-                        styleObj,
-                        selectedLabels,
-                        customTags: state.customTags,
-                        notes: cleanNotes,
-                        imagePrompt: bikePrompt,
-                        aspectRatio: '16:9'
-                    }) : Promise.resolve(null),
-
-                    shouldGenHelmet ? requestLiveryRender({
-                        task: 'render_helmet',
-                        styleObj,
-                        selectedLabels,
-                        customTags: state.customTags,
-                        notes: cleanNotes,
-                        imagePrompt: helmetPrompt,
-                        aspectRatio: '4:3'
-                    }) : Promise.resolve(null),
-
-                    requestDesignBrief({
-                        styleObj,
-                        selectedLabels,
-                        customTags: state.customTags,
-                        notes: cleanNotes
-                    })
-                ];
-
-                const [bikeImg, helmetImg, briefData] = await Promise.all(tasks);
-
-                clearInterval(progressTimer);
-                progressBar.style.width = '100%';
-                percentText.textContent = '100%';
-
-                const resultRecord = {
-                    id: Date.now(),
-                    timestamp: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
-                    styleName: styleObj.name,
-                    elementsSummary: [...selectedLabels, ...state.customTags].slice(0, 4).join(' · '),
-                    bikeImage: bikeImg,
-                    helmetImage: helmetImg,
-                    brief: briefData
-                };
-
-                state.currentResult = resultRecord;
-                state.history.unshift(resultRecord);
-                if (state.history.length > 8) state.history.pop();
-
-                applyResultToUI(resultRecord);
-                renderHistoryGallery();
-                showToast('專屬 MotoGP 車身與安全帽彩繪生成完成！', 'success');
-
-                // 成功生成後啟動 8 秒冷卻防刷保護
-                startCooldownTimer();
-
-            } catch (error) {
-                clearInterval(progressTimer);
-                console.error(error);
-                showToast('生成過程中發生連線異常，請稍後再試一次。', 'error');
-            } finally {
-                state.isGenerating = false;
-                updateGenerateButtonState();
-                loadingOverlay.classList.add('hidden');
-                showcaseCard.classList.remove('generating-glow');
-            }
-        }
-
-        function applyResultToUI(record) {
-            document.getElementById('empty-state').classList.add('hidden');
-            document.getElementById('result-gallery').classList.remove('hidden');
-
-            const bikeImgEl = document.getElementById('bike-image');
-            const bikePlaceholder = document.getElementById('bike-placeholder-msg');
-            const btnDownloadBike = document.getElementById('btn-download-bike');
-
-            if (record.bikeImage) {
-                bikeImgEl.src = record.bikeImage;
-                bikeImgEl.classList.remove('hidden');
-                bikePlaceholder.classList.add('hidden');
-                btnDownloadBike.disabled = false;
-            } else {
-                bikeImgEl.classList.add('hidden');
-                bikePlaceholder.classList.remove('hidden');
-                btnDownloadBike.disabled = true;
-            }
-
-            const helmetImgEl = document.getElementById('helmet-image');
-            const helmetPlaceholder = document.getElementById('helmet-placeholder-msg');
-            const btnDownloadHelmet = document.getElementById('btn-download-helmet');
-
-            if (record.helmetImage) {
-                helmetImgEl.src = record.helmetImage;
-                helmetImgEl.classList.remove('hidden');
-                helmetPlaceholder.classList.add('hidden');
-                btnDownloadHelmet.disabled = false;
-            } else {
-                helmetImgEl.classList.add('hidden');
-                helmetPlaceholder.classList.remove('hidden');
-                btnDownloadHelmet.disabled = true;
-            }
-
-            if (record.bikeImage && record.helmetImage) {
-                state.activeViewTab = 'overview';
-            } else if (record.bikeImage) {
-                state.activeViewTab = 'bike';
-            } else if (record.helmetImage) {
-                state.activeViewTab = 'helmet';
-            }
-            updateViewLayout();
-
-            // 渲染互動式色票與策展設計解析
-            if (record.brief) {
-                const swatchesEl = document.getElementById('palette-swatches');
-                swatchesEl.innerHTML = (record.brief.colorPalette || []).map(c => {
-                    const safeHex = escapeHTML(c.hex);
-                    const safeName = escapeHTML(c.name);
-                    return `
-                        <button type="button" data-copy-hex="${safeHex}" 
-                            class="copy-hex-btn flex items-center gap-1.5 bg-panel hover:bg-panelHover px-2.5 py-1 rounded-lg border border-white/10 hover:border-champGold/50 transition cursor-pointer active:scale-95" 
-                            title="點擊複製色碼：${safeName} (${safeHex})">
-                            <span class="w-3 h-3 rounded-full border border-white/25 shrink-0" style="background-color: ${safeHex}"></span>
-                            <span class="font-mono text-[10px] text-slate-200">${safeHex}</span>
-                        </button>
-                    `;
-                }).join('');
-
-                // 綁定點擊複製色票事件
-                document.querySelectorAll('.copy-hex-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const hex = btn.getAttribute('data-copy-hex');
-                        copyTextToClipboard(hex);
-                    });
-                });
-
-                const briefContentEl = document.getElementById('brief-content');
-                briefContentEl.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-racingRed/20 text-racingRed font-mono text-xs font-bold">SPEC</span>
-                        <h4 class="font-extrabold text-white text-sm sm:text-base">${escapeHTML(record.brief.designTitle)}</h4>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                        <div class="bg-panel/85 p-3.5 rounded-xl border border-white/5">
-                            <div class="text-[11px] font-bold text-electricCyan mb-1.5 flex items-center gap-1.5">
-                                <i data-lucide="wind" class="w-3.5 h-3.5"></i> 車身整流罩與空氣力學整合
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(record.brief.aeroHarmony)}</p>
-                        </div>
-                        <div class="bg-panel/85 p-3.5 rounded-xl border border-white/5">
-                            <div class="text-[11px] font-bold text-champGold mb-1.5 flex items-center gap-1.5">
-                                <i data-lucide="shield" class="w-3.5 h-3.5"></i> 選手安全帽視覺與塗裝呼應
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">${escapeHTML(record.brief.helmetSynergy)}</p>
-                        </div>
-                    </div>
-                `;
-                lucide.createIcons();
-            }
-        }
-
-        function renderHistoryGallery() {
-            const galleryEl = document.getElementById('history-gallery');
-            const countEl = document.getElementById('history-count');
-            countEl.textContent = `${state.history.length} 組紀錄`;
-
-            if (state.history.length === 0) return;
-
-            galleryEl.innerHTML = state.history.map(item => {
-                const thumbSrc = item.bikeImage || item.helmetImage;
-                const isCurrent = state.currentResult && state.currentResult.id === item.id;
-                return `
-                    <button type="button" data-history-id="${item.id}" 
-                        class="history-item shrink-0 w-56 p-2 rounded-xl border text-left transition flex items-center gap-2.5 cursor-pointer ${
-                            isCurrent 
-                            ? 'bg-panelHover border-champGold shadow-md shadow-champGold/15' 
-                            : 'bg-obsidian/80 border-white/10 hover:border-white/30'
-                        }">
-                        <img src="${thumbSrc}" alt="歷史設計縮圖" class="w-16 h-12 rounded-lg object-cover bg-black shrink-0 border border-white/10">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="text-xs font-bold text-white truncate">${escapeHTML(item.styleName)}</span>
-                                <span class="font-mono text-[9px] text-slate-400">${item.timestamp}</span>
-                            </div>
-                            <p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHTML(item.elementsSummary || '自訂塗裝')}</p>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-
-            document.querySelectorAll('.history-item').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const id = Number(btn.getAttribute('data-history-id'));
-                    const found = state.history.find(h => h.id === id);
-                    if (found) {
-                        state.currentResult = found;
-                        applyResultToUI(found);
-                        renderHistoryGallery();
-                    }
-                });
-            });
-        }
-
-        // =========================================================================
-        // 7. 輔助工具函式 (下載、複製色碼、通知提示與 XSS 跳脫)
-        // =========================================================================
-        function downloadBase64Image(dataUrl, filename) {
-            const link = document.createElement('a');
-            link.href = dataUrl;
-            link.download = filename;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast(`已下載設計圖：${filename}`, 'success');
-        }
-
-        function copyTextToClipboard(text) {
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            try {
-                document.execCommand('copy');
-                showToast(`已複製色票色碼：${text}`, 'success');
-            } catch (_err) {
-                showToast(`色碼：${text}`, 'info');
-            }
-            document.body.removeChild(tempInput);
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const borderColors = {
-                info: 'border-electricCyan/50 text-white',
-                success: 'border-emerald-400/60 text-white',
-                error: 'border-racingRed/70 text-white'
-            };
-            const icons = {
-                info: 'info',
-                success: 'check-circle-2',
-                error: 'alert-circle'
-            };
-            const iconColors = {
-                info: 'text-electricCyan',
-                success: 'text-emerald-400',
-                error: 'text-racingRed'
-            };
-
-            toast.className = `pointer-events-auto glass-panel border ${borderColors[type]} px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-medium transition-all duration-300 translate-y-2 opacity-0`;
-            toast.innerHTML = `
-                <i data-lucide="${icons[type]}" class="w-4 h-4 shrink-0 ${iconColors[type]}"></i>
-                <span>${escapeHTML(message)}</span>
-            `;
-            container.appendChild(toast);
-            lucide.createIcons();
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-2', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        function escapeHTML(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
+      }, 1000);
+      generateBtnText.textContent = `冷卻保護中 (${seconds}s)...`;
+    }
+
+    function renderResult(res) {
+      document.getElementById("empty-state").classList.add("hidden");
+      document.getElementById("result-gallery").classList.remove("hidden");
+      document.getElementById("spec-sheet").classList.remove("hidden");
+
+      document.getElementById("bike-image").src = res.bikeUrl;
+      document.getElementById("helmet-image").src = res.helmetUrl;
+      document.getElementById("bike-render-badge").textContent = res.bikeSource;
+      document.getElementById("helmet-render-badge").textContent = res.helmetSource;
+
+      document.getElementById("download-bike-btn").disabled = false;
+      document.getElementById("download-helmet-btn").disabled = false;
+
+      const spec = res.spec || {};
+      document.getElementById("spec-title").textContent = spec.title || `${res.styleName} 專屬彩繪`;
+      document.getElementById("spec-code").textContent = spec.codeName || `GP26-${res.riderNum}`;
+      document.getElementById("spec-concept").textContent = spec.concept || "";
+      document.getElementById("spec-bike-detail").textContent = spec.bikeDetail || "";
+      document.getElementById("spec-helmet-detail").textContent = spec.helmetDetail || "";
+
+      const palette = Array.isArray(spec.palette) && spec.palette.length > 0
+        ? spec.palette
+        : [
+            { name: "碳纖維黑", hex: "#0E1016" },
+            { name: "競速紅", hex: "#E10600" },
+            { name: "珍珠白", hex: "#F8FAFC" },
+            { name: "冠軍金", hex: "#F59E0B" }
+          ];
+
+      document.getElementById("palette-grid").innerHTML = palette.map(c => `
+        <button type="button" data-hex="${c.hex}" class="swatch-btn flex items-center gap-2.5 p-2.5 rounded-xl bg-obsidian border border-white/10 hover:border-white/30 transition text-left">
+          <span class="w-8 h-8 rounded-lg shrink-0 border border-white/20 shadow-inner" style="background-color: ${c.hex}"></span>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-white truncate">${c.name}</div>
+            <div class="text-[11px] font-mono text-slate-400">${c.hex}</div>
+          </div>
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".swatch-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.hex);
+            showToast(`已複製色碼 ${btn.dataset.hex}`, "success");
+          } catch (_) {}
+        });
+      });
+
+      updateViewportLayout();
+    }
+
+    function renderHistory() {
+      const panel = document.getElementById("history-panel");
+      const list = document.getElementById("history-list");
+      if (!state.history.length) {
+        panel.classList.add("hidden");
+        return;
+      }
+      panel.classList.remove("hidden");
+      list.innerHTML = state.history.map((item, idx) => `
+        <button type="button" data-hist-idx="${idx}" class="hist-card shrink-0 w-36 bg-obsidian border border-white/10 hover:border-racingGold rounded-xl p-2 text-left transition">
+          <img src="${item.bikeUrl}" alt="" class="w-full h-16 object-cover rounded-lg mb-1.5 bg-black" />
+          <div class="text-[11px] font-bold text-white truncate">${item.spec?.title || item.styleName}</div>
+          <div class="text-[10px] font-mono text-slate-400">#${item.riderNum} · ${item.styleName}</div>
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".hist-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = state.history[Number(btn.dataset.histIdx)];
+          if (item) {
+            state.currentResult = item;
+            renderResult(item);
+          }
+        });
+      });
+    }
+
+    document.getElementById("clear-history-btn").addEventListener("click", () => {
+      state.history = [];
+      localStorage.removeItem("motogp_livery_history_v2");
+      renderHistory();
+    });
+
+    // Download Handlers
+    function downloadDataUrl(dataUrl, filename) {
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    document.getElementById("download-bike-btn").addEventListener("click", () => {
+      if (!state.currentResult) return;
+      downloadDataUrl(state.currentResult.bikeUrl, `motogp-bike-${state.currentResult.riderNum}.png`);
+    });
+
+    document.getElementById("download-helmet-btn").addEventListener("click", () => {
+      if (!state.currentResult) return;
+      downloadDataUrl(state.currentResult.helmetUrl, `motogp-helmet-${state.currentResult.riderNum}.png`);
+    });
+
+    // Initial Render
+    renderStyles();
+    renderElements();
+    renderHistory();
+  </script>
 </body>
 </html>
